@@ -418,6 +418,31 @@ if (!phonePattern.test(cleanPhone)) {
 
 }
 }
+ async function loginUser() {
+
+  let email = document.getElementById("loginId").value.trim();
+  let password = document.getElementById("loginPassword").value;
+
+  if (!email || !password) {
+    alert("Please enter email and password!");
+    return;
+  }
+
+  try {
+    const user = await window.jeetoLogin(email, password);
+
+    if (!user.emailVerified) {
+      alert("Please verify your email first!");
+      return;
+    }
+
+    alert("Welcome to JEETO! 😍");
+    closeLogin();
+
+  } catch (error) {
+    alert("Login Error: " + error.message);
+  }
+ }
 </script>
 <!-- LOGIN POPUP -->
 
@@ -488,7 +513,8 @@ import {
   getAuth,
   createUserWithEmailAndPassword,
   updateProfile,
-  sendEmailVerification
+  sendEmailVerification,
+  signInWithEmailAndPassword
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
   
 
@@ -505,6 +531,15 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
 window.jeetoAuth = auth;
+  window.jeetoLogin = async function(email, password) {
+  const result = await signInWithEmailAndPassword(
+    auth,
+    email,
+    password
+  );
+
+  return result.user;
+};
 
 window.jeetoCreateAccount = async function(name, email, password) {
   const result = await createUserWithEmailAndPassword(
