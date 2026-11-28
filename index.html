@@ -483,12 +483,14 @@ if (!phonePattern.test(cleanPhone)) {
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
+
 import {
   getAuth,
   createUserWithEmailAndPassword,
-  updateProfile
-    sendEmailVerification,
+  updateProfile,
+  sendEmailVerification
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+  
 
 const firebaseConfig = {
   apiKey: "AIzaSyB2opQ-xPsvpJuKjvHIdPln5ambYDN3F4c",
