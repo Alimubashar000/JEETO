@@ -1,0 +1,523 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>JEETO - Lucky Draw</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080d09;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #101812;
+  padding: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #32e875;
+}
+
+.logo {
+  color: #32e875;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.menu {
+  font-size: 25px;
+}
+
+.hero {
+  text-align: center;
+  padding: 55px 15px 35px;
+}
+
+.hero h1 {
+  font-size: 34px;
+  margin-bottom: 15px;
+}
+
+.hero span {
+  color: #32e875;
+}
+
+.hero p {
+  color: #aaa;
+  line-height: 1.6;
+}
+
+.prize {
+  background: #14251a;
+  border: 1px solid #32e875;
+  border-radius: 18px;
+  margin: 20px;
+  padding: 25px 15px;
+  text-align: center;
+}
+
+.prize h2 {
+  color: #32e875;
+  font-size: 23px;
+}
+
+.bike-img {
+  width: 100%;
+  max-width: 280px;
+  height: 180px;
+  object-fit: contain;
+  margin: 15px auto;
+  display: block;
+}
+
+.prize p {
+  color: #bbb;
+  margin: 12px;
+}
+
+.prize button {
+  background: #32e875;
+  color: #071009;
+  border: none;
+  padding: 13px 28px;
+  border-radius: 8px;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #888;
+}
+
+/* BIKE POPUP */
+
+.popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 999;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.popup-content {
+  background: #14251a;
+  border: 2px solid #32e875;
+  border-radius: 18px;
+  padding: 25px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.popup-content h2 {
+  color: #32e875;
+  margin-bottom: 15px;
+}
+
+.close-popup {
+  background: #32e875;
+  color: black;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 8px;
+  margin-top: 20px;
+  font-weight: bold;
+}
+.login-btn {
+  background: #32e875;
+  color: #071009;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+#loginPopup input {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  background: #080d09;
+  color: white;
+  border: 1px solid #32e875;
+  border-radius: 8px;
+  outline: none;
+  font-size: 15px;
+}
+
+#loginPopup button {
+  width: 100%;
+  margin-top: 12px;
+  cursor: pointer;
+}
+/* JEETO SIGNUP DESIGN */
+
+#signupPopup .popup-content {
+  background: linear-gradient(145deg, #14251a, #080d09);
+  border: 2px solid #32e875;
+  border-radius: 22px;
+  padding: 28px 22px;
+  box-shadow: 0 0 25px rgba(50,232,117,0.25);
+}
+
+#signupPopup h2 {
+  color: #32e875;
+  font-size: 26px;
+  margin-bottom: 22px;
+  text-shadow: 0 0 12px rgba(50,232,117,0.5);
+}
+
+#signupPopup input {
+  width: 100%;
+  padding: 15px;
+  margin: 9px 0;
+  background: #080d09;
+  color: white;
+  border: 1px solid #287b48;
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+}
+
+#signupPopup input:focus {
+  border-color: #32e875;
+  box-shadow: 0 0 10px rgba(50,232,117,0.3);
+}
+
+#signupPopup input::placeholder {
+  color: #999;
+}
+
+#signupPopup button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+#signupPopup button:first-of-type {
+  background: linear-gradient(90deg, #32e875, #b5ff47);
+  color: #071009;
+}
+
+#signupPopup button:last-of-type {
+  background: #26362b;
+  color: white;
+  border: 1px solid #32e875;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">JEETO</div>
+
+  <button class="login-btn" onclick="openLogin()">
+    LOGIN
+  </button>
+
+  <div class="menu">☰</div>
+</header>
+
+<section class="hero">
+  <h1>YOUR LUCK.<br><span>YOUR CHANCE.</span></h1>
+  <p>Dream Big. Win Big.<br>Welcome to JEETO</p>
+</section>
+
+
+<section class="prize">
+  <h2>HONDA CD 70</h2>
+
+  <img class="bike-img"
+  src="https://www.atlashonda.com.pk/wp-content/uploads/2026/09/CD70-Blue.webp">
+
+  <h3 style="color:#32e875;margin:15px;">
+    TECHNICAL DETAILS
+  </h3>
+
+  <p>⚙️ Engine: 72 cm³</p>
+  <p>🔧 Transmission: 4 Speed</p>
+  <p>⛽ Fuel Tank: 8.5 Litres</p>
+  <p>🔑 Starting: Kick Start</p>
+  <p>⚖️ Dry Weight: 82 kg</p>
+
+  <button onclick="showBike('cd70')">
+VIEW DETAILS
+</button>
+</section>
+
+<section class="prize">
+  <h2>HONDA CG 125</h2>
+
+  <img class="bike-img"
+  src="https://www.atlashonda.com.pk/wp-content/uploads/2021/04/CG125-Black-1000x1000-1.webp">
+
+  <h3 style="color:#32e875;margin:15px;">
+    TECHNICAL DETAILS
+  </h3>
+
+  <p>⚙️ Engine: 124.1 cm³</p>
+  <p>🔧 Transmission: 4 Speed</p>
+  <p>⛽ Fuel Tank: 9.2 Litres</p>
+  <p>🔑 Starting: Kick Start</p>
+  <p>⚖️ Dry Weight: 100 kg</p>
+
+  <button onclick="showBike('cg125')">
+VIEW DETAILS
+</button>
+</section>
+
+
+
+<footer>
+  © 2026 JEETO. All Rights Reserved.
+</footer>
+
+<!-- BIKE DETAILS POPUP -->
+
+<div class="popup" id="bikePopup">
+
+  <div class="popup-content">
+
+    <h2 id="popupTitle">BIKE DETAILS</h2>
+
+    <div id="popupDetails"></div>
+
+    <button class="close-popup"
+    onclick="closeBike()">
+      CLOSE
+    </button>
+
+  </div>
+</div>
+
+<script>
+
+function showBike(bike) {
+
+  let title = document.getElementById("popupTitle");
+  let details = document.getElementById("popupDetails");
+
+  if (bike === "cd70") {
+
+    title.innerText = "HONDA CD 70";
+
+    details.innerHTML = `
+      <p>Engine: 72 cm³</p>
+      <p>Transmission: 4 Speed</p>
+      <p>Fuel Tank: 8.5 Litres</p>
+      <p>Starting: Kick Start</p>
+      <p>Dry Weight: 82 kg</p>
+    `;
+
+  } else {
+
+    title.innerText = "HONDA CG 125";
+
+    details.innerHTML = `
+      <p>Engine: 124.1 cm³</p>
+      <p>Transmission: 4 Speed</p>
+      <p>Fuel Tank: 9.2 Litres</p>
+      <p>Starting: Kick Start</p>
+      <p>Dry Weight: 100 kg</p>
+    `;
+
+  }
+
+  document.getElementById("bikePopup").style.display = "flex";
+}
+
+function closeBike() {
+  document.getElementById("bikePopup").style.display = "none";
+}
+function openLogin() {
+  document.getElementById("loginPopup").style.display = "flex";
+}
+
+function closeLogin() {
+  document.getElementById("loginPopup").style.display = "none";
+}
+function openSignup() {
+  document.getElementById("loginPopup").style.display = "none";
+  document.getElementById("signupPopup").style.display = "flex";
+}
+
+function closeSignup() {
+  document.getElementById("signupPopup").style.display = "none";
+}
+async function registerUser() {
+
+  let name = document.getElementById("signupName").value.trim();
+  let email = document.getElementById("signupEmail").value.trim();
+  let phone = document.getElementById("signupPhone").value.trim();
+  let password = document.getElementById("signupPassword").value;
+  let confirm = document.getElementById("confirmPassword").value;
+
+  if (!name || !email || !phone || !password || !confirm) {
+    alert("Please fill all fields!");
+    return;
+  }
+
+// EMAIL VALIDATION
+
+let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+if (!emailPattern.test(email)) {
+  alert("Please enter a valid email address!");
+  return;
+}
+
+// PAKISTAN MOBILE VALIDATION
+
+let cleanPhone = phone.replace(/[\s-]/g, "");
+
+let phonePattern = /^(?:(?:\+92|0092)|0)?3\d{9}$/;
+
+if (!phonePattern.test(cleanPhone)) {
+  alert("Please enter a valid Pakistani mobile number!");
+  return;
+}
+  if (password.length < 8) {
+    alert("Password must be at least 8 characters!");
+    return;
+  }
+
+  if (password !== confirm) {
+    alert("Passwords do not match!");
+    return;
+  }
+
+  try {
+
+  await window.jeetoCreateAccount(name, email, password);
+
+  alert("JEETO Account Created Successfully! 😍");
+
+  closeSignup();
+
+} catch (error) {
+
+  alert("Registration Error: " + error.message);
+
+}
+}
+</script>
+<!-- LOGIN POPUP -->
+
+<div class="popup" id="loginPopup">
+
+  <div class="popup-content">
+
+    <h2>JEETO LOGIN</h2>
+
+    <input type="text"
+    id="loginId"
+    placeholder="Email or Mobile Number">
+
+    <input type="password"
+    id="loginPassword"
+    placeholder="Password">
+
+    <button class="close-popup" onclick="loginUser()">
+      LOGIN
+    </button>
+<button class="close-popup" onclick="openSignup()">
+  CREATE NEW ACCOUNT
+</button>
+    <button class="close-popup" onclick="closeLogin()">
+      CLOSE
+    </button>
+
+  </div>
+
+</div>
+   <div class="popup" id="signupPopup">
+
+  <div class="popup-content">
+
+    <h2>CREATE ACCOUNT</h2>
+
+    <input type="text" id="signupName"
+    placeholder="Full Name">
+
+    <input type="email" id="signupEmail"
+    placeholder="Email Address">
+
+    <input type="tel" id="signupPhone"
+    placeholder="Mobile Number">
+
+    <input type="password" id="signupPassword"
+    placeholder="Create Password">
+
+    <input type="password" id="confirmPassword"
+    placeholder="Confirm Password">
+
+    <button class="close-popup" onclick="registerUser()">
+  CREATE ACCOUNT
+</button>
+
+    <button class="close-popup" onclick="closeSignup()">
+      CLOSE
+    </button>
+
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB2opQ-xPsvpJuKjvHIdPln5ambYDN3F4c",
+  authDomain: "jeeto-3a08f.firebaseapp.com",
+  projectId: "jeeto-3a08f",
+  storageBucket: "jeeto-3a08f.firebasestorage.app",
+  messagingSenderId: "759297573456",
+  appId: "1:759297573456:web:ebd20dd0ba97fcebc64755"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+window.jeetoAuth = auth;
+
+window.jeetoCreateAccount = async function(name, email, password) {
+  const result = await createUserWithEmailAndPassword(
+    auth,
+    email,
+    password
+  );
+
+  await updateProfile(result.user, {
+    displayName: name
+  });
+
+  return result.user;
+};
+
+console.log("JEETO Firebase Connected!");
+</script>
+
+</html>
