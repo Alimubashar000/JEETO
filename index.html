@@ -229,8 +229,8 @@ footer {
 <header>
   <div class="logo">JEETO</div>
 
-  <button class="login-btn" onclick="openLogin()">
-    LOGIN
+  <button class="login-btn" id="profileBtn" onclick="openLogin()">
+  LOGIN
   </button>
 
   <div class="menu">☰</div>
@@ -350,7 +350,9 @@ function closeBike() {
 function openLogin() {
   document.getElementById("loginPopup").style.display = "flex";
 }
-
+function openProfile() {
+  alert("Welcome to your JEETO Profile! 😍");
+}
 function closeLogin() {
   document.getElementById("loginPopup").style.display = "none";
 }
@@ -452,7 +454,9 @@ if (!phonePattern.test(cleanPhone)) {
   alert("Please verify your email first!");
   return;
     }
-
+const profileBtn = document.getElementById("profileBtn");
+profileBtn.innerText = "PROFILE";
+profileBtn.onclick = openProfile;
     alert("Welcome to JEETO! 😍");
     closeLogin();
 
