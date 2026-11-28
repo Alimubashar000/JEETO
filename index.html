@@ -360,7 +360,10 @@ function openSignup() {
 }
 
 function closeSignup() {
-  async function forgotPassword() {
+  document.getElementById("signupPopup").style.display = "none";
+}
+
+async function forgotPassword() {
   let email = document.getElementById("loginId").value.trim();
 
   if (!email) {
@@ -374,8 +377,6 @@ function closeSignup() {
   } catch (error) {
     alert("Error: " + error.message);
   }
-  }
-  document.getElementById("signupPopup").style.display = "none";
 }
 async function registerUser() {
 
@@ -474,7 +475,7 @@ if (!phonePattern.test(cleanPhone)) {
 
     <input type="password"
     id="loginPassword"
-    placeholder="Password"}
+    placeholder="Password">
       
 
     <button class="close-popup" onclick="loginUser()">
