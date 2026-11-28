@@ -432,8 +432,9 @@ if (!phonePattern.test(cleanPhone)) {
     const user = await window.jeetoLogin(email, password);
 
     if (!user.emailVerified) {
-      alert("Please verify your email first!");
-      return;
+  await window.jeetoSignOut();
+  alert("Please verify your email first!");
+  return;
     }
 
     alert("Welcome to JEETO! 😍");
@@ -532,6 +533,9 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
 window.jeetoAuth = auth;
+  window.jeetoSignOut = async function() {
+  await signOut(auth);
+};
   window.jeetoLogin = async function(email, password) {
   const result = await signInWithEmailAndPassword(
     auth,
