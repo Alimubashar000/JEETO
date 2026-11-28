@@ -514,6 +514,7 @@ import {
   createUserWithEmailAndPassword,
   updateProfile,
   sendEmailVerification,
+  signOut,
   signInWithEmailAndPassword
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
   
@@ -552,6 +553,7 @@ window.jeetoCreateAccount = async function(name, email, password) {
     displayName: name
   });
 await sendEmailVerification(result.user);
+  await signOut(auth);
   return result.user;
 };
 
