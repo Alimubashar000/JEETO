@@ -360,6 +360,21 @@ function openSignup() {
 }
 
 function closeSignup() {
+  async function forgotPassword() {
+  let email = document.getElementById("loginId").value.trim();
+
+  if (!email) {
+    alert("Please enter your email first!");
+    return;
+  }
+
+  try {
+    await window.jeetoResetPassword(email);
+    alert("Password reset link sent to your email! 😍");
+  } catch (error) {
+    alert("Error: " + error.message);
+  }
+  }
   document.getElementById("signupPopup").style.display = "none";
 }
 async function registerUser() {
@@ -460,6 +475,9 @@ if (!phonePattern.test(cleanPhone)) {
     <input type="password"
     id="loginPassword"
     placeholder="Password">
+    <button class="close-popup" onclick="forgotPassword()">
+  FORGOT PASSWORD?
+    </button>
 
     <button class="close-popup" onclick="loginUser()">
       LOGIN
@@ -515,6 +533,7 @@ import {
   createUserWithEmailAndPassword,
   updateProfile,
   sendEmailVerification,
+  sendPasswordResetEmail,
   signOut,
   signInWithEmailAndPassword
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
@@ -535,6 +554,9 @@ const auth = getAuth(app);
 window.jeetoAuth = auth;
   window.jeetoSignOut = async function() {
   await signOut(auth);
+};
+  window.jeetoResetPassword = async function(email) {
+  await sendPasswordResetEmail(auth, email);
 };
   window.jeetoLogin = async function(email, password) {
   const result = await signInWithEmailAndPassword(
