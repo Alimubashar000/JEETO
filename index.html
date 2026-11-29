@@ -308,7 +308,32 @@ VIEW DETAILS
 <footer>
   © 2026 JEETO. All Rights Reserved.
 </footer>
+<!-- PROFILE POPUP -->
 
+<div class="popup" id="profilePopup">
+  <div class="popup-content">
+
+    <h2>MY PROFILE</h2>
+
+    <img id="profilePhoto"
+    src=""
+    style="width:100px;height:100px;border-radius:50%;border:2px solid #32e875;object-fit:cover;">
+
+    <h3 id="profileName" style="margin:15px 0;"></h3>
+
+    <p id="profileEmail" style="color:#aaa;"></p>
+    <button class="close-popup" onclick="logoutUser()">
+  LOG OUT
+    </button>
+<button class="close-popup" onclick="editProfile()">
+  EDIT PROFILE
+</button>
+    <button class="close-popup" onclick="closeProfile()">
+      CLOSE
+    </button>
+
+  </div>
+</div>
 <!-- BIKE DETAILS POPUP -->
 
 <div class="popup" id="bikePopup">
@@ -366,13 +391,61 @@ function showBike(bike) {
 function closeBike() {
   document.getElementById("bikePopup").style.display = "none";
 }
+  async function logoutUser() {
+  try {
+    await window.jeetoSignOut();
+    document.getElementById("profilePopup").style.display = "none";
+    document.getElementById("profileBtn").style.display = "none";
+    document.getElementById("authButtons").style.display = "block";
+
+    alert("You are logged out!");
+  } catch (error) {
+    alert("Logout Error: " + error.message);
+  }
+  
 function openLogin() {
   document.getElementById("loginPopup").style.display = "flex";
 }
 function openProfile() {
-  alert("Welcome to your JEETO Profile! 😍");
+  const user = window.jeetoAuth.currentUser;
+
+  if (!user) return;
+
+  document.getElementById("profileName").innerText =
+    user.displayName || "JEETO User";
+
+  document.getElementById("profileEmail").innerText =
+    user.email || "";
+
+  document.getElementById("profilePhoto").src =
+    user.photoURL || "https://ui-avatars.com/api/?name=User";
+
+  document.getElementById("profilePopup").style.display = "flex";
 }
-  async function googleLogin() {
+
+function closeProfile() {
+  document.getElementById("profilePopup").style.display = "none";
+}
+
+async function editProfile() {
+  const user = window.jeetoAuth.currentUser;
+
+  if (!user) return;
+
+  const newName = prompt("Enter your new name:", user.displayName || "");
+
+  if (!newName || !newName.trim()) return;
+
+  try {
+    await window.jeetoUpdateName(newName.trim());
+
+    document.getElementById("profileName").innerText = newName.trim();
+
+    alert("Profile name updated successfully! 😍");
+  } catch (error) {
+    alert("Update Error: " + error.message);
+  }
+}  async function googleLogin() {
   try {
     const user = await window.jeetoGoogleLogin();
 
@@ -605,6 +678,11 @@ window.jeetoGoogleLogin = async function() {
 window.jeetoAuth = auth;
   window.jeetoSignOut = async function() {
   await signOut(auth);
+};
+  window.jeetoUpdateName = async function(name) {
+  const user = auth.currentUser;
+  await updateProfile(user, { displayName: name });
+  return user;
 };
   window.jeetoResetPassword = async function(email) {
   await sendPasswordResetEmail(auth, email);
