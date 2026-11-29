@@ -446,10 +446,13 @@ async function editProfile() {
     document.getElementById("profileName").innerText = newName.trim();
 
     alert("Profile name updated successfully! 😍");
+
   } catch (error) {
     alert("Update Error: " + error.message);
   }
-  function changeProfilePhoto() {
+}
+
+function changeProfilePhoto() {
   const input = document.createElement("input");
   input.type = "file";
   input.accept = "image/*";
@@ -475,7 +478,7 @@ async function editProfile() {
   };
 
   input.click();
-  }
+        }
 }  async function googleLogin() {
   try {
     const user = await window.jeetoGoogleLogin();
