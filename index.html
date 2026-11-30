@@ -35,7 +35,12 @@ header {
 }
 
 .menu {
-  font-size: 25px;
+  font-size: 27px;
+  color: #32e875;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
 }
 
 .hero {
@@ -243,7 +248,7 @@ footer {
   <button id="profileBtn" style="display:none;" onclick="openProfile()">
   </button>
 
-  <div class="menu">☰</div>
+  <button class="menu" onclick="openMenu()" aria-label="Open menu">☰</button>
 </header>
 
 <section class="hero">
@@ -307,6 +312,91 @@ VIEW DETAILS
 <footer>
   © 2026 JEETO. All Rights Reserved.
 </footer>
+  <!-- LANGUAGE POPUP -->
+
+<div class="popup" id="languagePopup">
+  <div class="popup-content">
+    <h2>SELECT LANGUAGE</h2>
+
+    <button class="close-popup" onclick="setLanguage('en')">
+      ENGLISH
+    </button>
+
+    <button class="close-popup" onclick="setLanguage('ur')">
+      اردو
+    </button>
+
+    <button class="close-popup" onclick="closeLanguage()">
+      CLOSE
+    </button>
+  </div>
+</div>
+
+<!-- HELP POPUP -->
+
+<div class="popup" id="helpPopup">
+  <div class="popup-content">
+    <h2>HELP & SUPPORT</h2>
+
+    <p style="margin:15px 0;color:#bbb;">
+      Need help using JEETO? Contact our support team.
+    </p>
+
+    <p style="color:#32e875;">Support: Coming Soon</p>
+
+    <button class="close-popup" onclick="closeHelp()">
+      CLOSE
+    </button>
+  </div>
+</div>
+
+<!-- INFORMATION POPUP -->
+
+<div class="popup" id="infoPopup">
+  <div class="popup-content">
+    <h2 id="infoTitle">JEETO</h2>
+    <p id="infoText" style="color:#bbb;line-height:1.6;"></p>
+
+    <button class="close-popup" onclick="closeInfo()">
+      CLOSE
+    </button>
+  </div>
+</div>
+  <!-- JEETO MENU POPUP -->
+
+<div class="popup" id="menuPopup">
+  <div class="popup-content">
+
+    <h2>JEETO MENU</h2>
+
+    <div id="guestMenuItems">
+
+      <button class="close-popup" onclick="openLanguage()">LANGUAGE</button>
+      <button class="close-popup" onclick="openHelp()">HELP & SUPPORT</button>
+      <button class="close-popup" onclick="showInfo('How JEETO Works')">HOW JEETO WORKS</button>
+      <button class="close-popup" onclick="showInfo('About JEETO')">ABOUT JEETO</button>
+      <button class="close-popup" onclick="showInfo('Terms & Conditions')">TERMS & CONDITIONS</button>
+      <button class="close-popup" onclick="showInfo('Privacy Policy')">PRIVACY POLICY</button>
+      <button class="close-popup" onclick="showInfo('Contact Us')">CONTACT US</button>
+
+    </div>
+
+    <div id="userMenuItems" style="display:none;">
+
+      <button class="close-popup" onclick="openProfile()">MY PROFILE</button>
+      <button class="close-popup" onclick="showInfo('My Entries')">MY ENTRIES</button>
+      <button class="close-popup" onclick="showInfo('Draw History')">DRAW HISTORY</button>
+      <button class="close-popup" onclick="openLanguage()">LANGUAGE</button>
+      <button class="close-popup" onclick="openHelp()">HELP & SUPPORT</button>
+      <button class="close-popup" onclick="showInfo('Account Settings')">ACCOUNT SETTINGS</button>
+      <button class="close-popup" onclick="logoutUser()">LOG OUT</button>
+
+    </div>
+
+    <button class="close-popup" onclick="closeMenu()">CLOSE</button>
+
+  </div>
+</div>
 <!-- PROFILE POPUP -->
 
 <div class="popup" id="profilePopup">
@@ -323,6 +413,12 @@ VIEW DETAILS
     <h3 id="profileName" style="margin:15px 0;"></h3>
 
     <p id="profileEmail" style="color:#aaa;"></p>
+    <p id="profilePhone" style="color:#aaa;margin-top:12px;">
+  Mobile: Not Added
+    </p>
+    <p id="profileUID" style="color:#32e875;margin-top:12px;font-size:12px;">
+  User ID:
+    </p>
     <button class="close-popup" onclick="logoutUser()">
   LOG OUT
     </button>
@@ -354,7 +450,81 @@ VIEW DETAILS
 </div>
 
 <script>
+function openMenu() {
+  const user = window.jeetoAuth?.currentUser;
 
+  document.getElementById("guestMenuItems").style.display =
+    user ? "none" : "block";
+
+  document.getElementById("userMenuItems").style.display =
+    user ? "block" : "none";
+
+  document.getElementById("menuPopup").style.display = "flex";
+}
+// LANGUAGE POPUP
+
+function openLanguage() {
+  document.getElementById("languagePopup").style.display = "flex";
+}
+
+function closeLanguage() {
+  document.getElementById("languagePopup").style.display = "none";
+}
+
+function setLanguage(lang) {
+  localStorage.setItem("jeetoLanguage", lang);
+  closeLanguage();
+
+  alert(lang === "ur" ? "اردو منتخب ہو گئی" : "English selected");
+}
+
+function loadLanguage() {
+  const savedLanguage = localStorage.getItem("jeetoLanguage") || "en";
+
+  console.log("JEETO Language:", savedLanguage);
+}
+
+// HELP POPUP
+
+function openHelp() {
+  document.getElementById("helpPopup").style.display = "flex";
+}
+
+function closeHelp() {
+  document.getElementById("helpPopup").style.display = "none";
+}
+
+// INFORMATION POPUP
+
+function openInfo(title, message) {
+  document.getElementById("infoTitle").innerText = title;
+  document.getElementById("infoText").innerText = message;
+  document.getElementById("infoPopup").style.display = "flex";
+}
+
+function closeInfo() {
+  document.getElementById("infoPopup").style.display = "none";
+  }
+  function showInfo(title) {
+
+  const messages = {
+    "How JEETO Works": "Explore available lucky draws and follow the entry instructions.",
+    "About JEETO": "JEETO is your luck, your chance!",
+    "Terms & Conditions": "Terms and conditions will be published soon.",
+    "Privacy Policy": "Your privacy is important to JEETO.",
+    "Contact Us": "Contact information coming soon.",
+    "My Entries": "Your entries will appear here.",
+    "Draw History": "Draw history will appear here.",
+    "Account Settings": "Account settings coming soon."
+  };
+
+  closeMenu();
+
+  openInfo(title, messages[title] || "Information coming soon.");
+  }
+function closeMenu() {
+  document.getElementById("menuPopup").style.display = "none";
+  }
 function showBike(bike) {
 
   let title = document.getElementById("popupTitle");
@@ -407,7 +577,8 @@ function closeBike() {
 function openLogin() {
   document.getElementById("loginPopup").style.display = "flex";
 }
-function openProfile() {
+
+async function openProfile() {
   const user = window.jeetoAuth.currentUser;
 
   if (!user) return;
@@ -417,15 +588,27 @@ function openProfile() {
 
   document.getElementById("profileEmail").innerText =
     user.email || "";
-
-    document.getElementById("profilePhoto").src =
+document.getElementById("profileUID").innerText =
+    "User ID: " + user.uid;
+  document.getElementById("profilePhoto").src =
     user.photoURL ||
     "https://ui-avatars.com/api/?name=" +
     encodeURIComponent(user.displayName || "User") +
     "&background=14251a&color=32e875";
 
   document.getElementById("profilePopup").style.display = "flex";
+
+  try {
+    const data = await window.jeetoGetUserData(user.uid);
+
+    document.getElementById("profilePhone").innerText =
+      "Mobile: " + (data?.phone || "Not Added");
+
+  } catch (error) {
+    console.log("Profile Data Error:", error);
+  }
 }
+
 
 function closeProfile() {
   document.getElementById("profilePopup").style.display = "none";
@@ -567,7 +750,7 @@ if (!phonePattern.test(cleanPhone)) {
 
   try {
 
-  await window.jeetoCreateAccount(name, email, password);
+  await window.jeetoCreateAccount(name, email, password, phone);
 
   alert("JEETO Account Created Successfully! 😍");
 
@@ -681,7 +864,8 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebas
 import {
   getDatabase,
   ref,
-  set
+  set,
+  get
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 import {
   getAuth,
@@ -728,6 +912,15 @@ window.jeetoGoogleLogin = async function() {
 
 };
 window.jeetoAuth = auth;
+  window.jeetoGetUserData = async function(uid) {
+  const snapshot = await get(ref(database, "users/" + uid));
+
+  if (snapshot.exists()) {
+    return snapshot.val();
+  }
+
+  return null;
+};
   window.jeetoSignOut = async function() {
   await signOut(auth);
 };
@@ -805,6 +998,7 @@ window.jeetoCreateAccount = async function(name, email, password, phone) {
 
 
 console.log("JEETO Firebase Connected!");
+  loadLanguage();
 </script>
 
 </html>
