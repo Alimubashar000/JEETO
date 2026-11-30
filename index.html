@@ -696,12 +696,14 @@ const firebaseConfig = {
   apiKey: "AIzaSyB2opQ-xPsvpJuKjvHIdPln5ambYDN3F4c",
   authDomain: "jeeto-3a08f.firebaseapp.com",
   projectId: "jeeto-3a08f",
+  databaseURL: "https://jeeto-3a08f-default-rtdb.firebaseio.com",
   storageBucket: "jeeto-3a08f.firebasestorage.app",
   messagingSenderId: "759297573456",
-  appId: "1:759297573456:web:ebd20dd0ba97fcebc64755"
+  appId: "1:759297573456:web:ebd20dd0ba97fcebc64755",
 };
 
 const app = initializeApp(firebaseConfig);
+  const database = getDatabase(app);
 const auth = getAuth(app);
   
 const googleProvider = new GoogleAuthProvider();
@@ -758,7 +760,9 @@ window.jeetoAuth = auth;
   return result.user;
 };
 
-window.jeetoCreateAccount = async function(name, email, password) {
+
+window.jeetoCreateAccount = async function(name, email, password, phone) {
+
   const result = await createUserWithEmailAndPassword(
     auth,
     email,
@@ -768,10 +772,22 @@ window.jeetoCreateAccount = async function(name, email, password) {
   await updateProfile(result.user, {
     displayName: name
   });
-await sendEmailVerification(result.user);
+
+  await set(ref(database, "users/" + result.user.uid), {
+    uid: result.user.uid,
+    name: name,
+    email: email,
+    phone: phone,
+    createdAt: new Date().toISOString()
+  });
+
+  await sendEmailVerification(result.user);
+
   await signOut(auth);
+
   return result.user;
 };
+
 
 console.log("JEETO Firebase Connected!");
 </script>
