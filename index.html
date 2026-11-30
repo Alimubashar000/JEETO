@@ -362,7 +362,8 @@ VIEW DETAILS
     </button>
   </div>
 </div>
-  <!-- JEETO MENU POPUP -->
+  
+<!-- JEETO MENU POPUP -->
 
 <div class="popup" id="menuPopup">
   <div class="popup-content">
@@ -370,7 +371,6 @@ VIEW DETAILS
     <h2>JEETO MENU</h2>
 
     <div id="guestMenuItems">
-
       <button class="close-popup" onclick="openLanguage()">LANGUAGE</button>
       <button class="close-popup" onclick="openHelp()">HELP & SUPPORT</button>
       <button class="close-popup" onclick="showInfo('How JEETO Works')">HOW JEETO WORKS</button>
@@ -378,25 +378,45 @@ VIEW DETAILS
       <button class="close-popup" onclick="showInfo('Terms & Conditions')">TERMS & CONDITIONS</button>
       <button class="close-popup" onclick="showInfo('Privacy Policy')">PRIVACY POLICY</button>
       <button class="close-popup" onclick="showInfo('Contact Us')">CONTACT US</button>
-
     </div>
 
     <div id="userMenuItems" style="display:none;">
-
       <button class="close-popup" onclick="openProfile()">MY PROFILE</button>
       <button class="close-popup" onclick="showInfo('My Entries')">MY ENTRIES</button>
       <button class="close-popup" onclick="showInfo('Draw History')">DRAW HISTORY</button>
+
+      <button id="adminPanelBtn" class="close-popup"
+      onclick="openAdminPanel()" style="display:none;">
+        ADMIN PANEL
+      </button>
+
       <button class="close-popup" onclick="openLanguage()">LANGUAGE</button>
       <button class="close-popup" onclick="openHelp()">HELP & SUPPORT</button>
       <button class="close-popup" onclick="showInfo('Account Settings')">ACCOUNT SETTINGS</button>
       <button class="close-popup" onclick="logoutUser()">LOG OUT</button>
-
     </div>
 
     <button class="close-popup" onclick="closeMenu()">CLOSE</button>
 
   </div>
 </div>
+
+<!-- JEETO ADMIN POPUP -->
+
+<div class="popup" id="adminPopup">
+  <div class="popup-content">
+
+    <h2>JEETO ADMIN PANEL</h2>
+
+    <p>DRAW INFORMATION MANAGEMENT</p>
+
+    <button class="close-popup" onclick="closeAdminPanel()">
+      CLOSE ADMIN PANEL
+    </button>
+
+  </div>
+</div>
+
 <!-- PROFILE POPUP -->
 
 <div class="popup" id="profilePopup">
@@ -458,8 +478,22 @@ function openMenu() {
 
   document.getElementById("userMenuItems").style.display =
     user ? "block" : "none";
-
+document.getElementById("adminPanelBtn").style.display =
+    window.jeetoIsAdmin?.() ? "block" : "none";
   document.getElementById("menuPopup").style.display = "flex";
+}
+  function openAdminPanel() {
+  if (!window.jeetoIsAdmin?.()) {
+    alert("Access Denied!");
+    return;
+  }
+
+  closeMenu();
+  document.getElementById("adminPopup").style.display = "flex";
+}
+
+function closeAdminPanel() {
+  document.getElementById("adminPopup").style.display = "none";
 }
 // LANGUAGE POPUP
 
@@ -912,6 +946,12 @@ window.jeetoGoogleLogin = async function() {
 
 };
 window.jeetoAuth = auth;
+  window.JEETO_ADMIN_UID = "PVQIV3JEKTWeWlwxgv8krCY793y1";
+
+window.jeetoIsAdmin = function() {
+  return auth.currentUser?.uid === window.JEETO_ADMIN_UID;
+};
+  window.jeetoDatabase = database;
   window.jeetoGetUserData = async function(uid) {
   const snapshot = await get(ref(database, "users/" + uid));
 
