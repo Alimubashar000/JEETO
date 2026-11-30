@@ -482,7 +482,7 @@ function changeProfilePhoto() {
   async function googleLogin() {
   try {
     const user = await window.jeetoGoogleLogin();
-
+await window.jeetoSaveGoogleUser(user);
     const profileBtn = document.getElementById("profileBtn");
     profileBtn.style.display = "block";
     document.getElementById("authButtons").style.display = "none";
@@ -715,6 +715,17 @@ const googleProvider = new GoogleAuthProvider();
 window.jeetoGoogleLogin = async function() {
   const result = await signInWithPopup(auth, googleProvider);
   return result.user;
+};
+  window.jeetoSaveGoogleUser = async function(user) {
+
+  await set(ref(database, "users/" + user.uid), {
+    uid: user.uid,
+    name: user.displayName || "JEETO User",
+    email: user.email || "",
+    createdAt: new Date().toISOString(),
+    provider: "Google"
+  });
+
 };
 window.jeetoAuth = auth;
   window.jeetoSignOut = async function() {
