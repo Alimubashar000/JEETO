@@ -922,7 +922,8 @@ import {
   signOut,
   signInWithEmailAndPassword,
   signInWithPopup,
-  GoogleAuthProvider
+  GoogleAuthProvider,
+    onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
   
 
@@ -948,11 +949,17 @@ window.jeetoGoogleLogin = async function() {
 };
   window.jeetoSaveGoogleUser = async function(user) {
 
-  await set(ref(database, "users/" + user.uid), {
+  const userRef = ref(database, "users/" + user.uid);
+  const snapshot = await get(userRef);
+
+  const oldData = snapshot.exists() ? snapshot.val() : {};
+
+  await set(userRef, {
+    ...oldData,
     uid: user.uid,
     name: user.displayName || "JEETO User",
     email: user.email || "",
-    createdAt: new Date().toISOString(),
+    createdAt: oldData.createdAt || new Date().toISOString(),
     provider: "Google"
   });
 
@@ -977,8 +984,46 @@ window.jeetoIsAdmin = function() {
   await signOut(auth);
 };
   window.jeetoUpdateName = async function(name) {
+
   const user = auth.currentUser;
-  await updateProfile(user, { displayName: name });
+
+  if (!user) {
+    throw new Error("Please login first!");
+  }
+
+  const userRef = ref(database, "users/" + user.uid);
+  const snapshot = await get(userRef);
+
+  const oldData = snapshot.exists() ? snapshot.val() : {};
+
+  const oldName = oldData.name || user.displayName || "";
+
+  if (oldName === name) {
+    throw new Error("New name is same as old name!");
+  }
+
+  const history = oldData.nameHistory || {};
+
+  const historyId = Date.now().toString();
+
+  history[historyId] = {
+    oldName: oldName,
+    newName: name,
+    changedAt: new Date().toISOString()
+  };
+
+  await updateProfile(user, {
+    displayName: name
+  });
+
+  await set(userRef, {
+    ...oldData,
+    uid: user.uid,
+    name: name,
+    email: user.email || "",
+    nameHistory: history
+  });
+
   return user;
 };
   window.jeetoUploadPhoto = async function(file) {
@@ -1017,7 +1062,23 @@ window.jeetoIsAdmin = function() {
     password
   );
 
-  return result.user;
+  const user = result.user;
+
+  const loginRecord = {
+    uid: user.uid,
+    email: user.email,
+    loginAt: new Date().toISOString(),
+    device: navigator.userAgent
+  };
+
+  const loginRef = ref(
+    database,
+    "loginHistory/" + user.uid + "/" + Date.now()
+  );
+
+  await set(loginRef, loginRecord);
+
+  return user;
 };
 
 
@@ -1048,7 +1109,39 @@ window.jeetoCreateAccount = async function(name, email, password, phone) {
   return result.user;
 };
 
+// AUTO LOGIN SESSION CHECK
 
+onAuthStateChanged(auth, (user) => {
+
+  const profileBtn = document.getElementById("profileBtn");
+  const authButtons = document.getElementById("authButtons");
+
+  if (user) {
+
+    authButtons.style.display = "none";
+    profileBtn.style.display = "block";
+
+    const photo = user.photoURL ||
+      "https://ui-avatars.com/api/?name=" +
+      encodeURIComponent(user.displayName || "User") +
+      "&background=14251a&color=32e875";
+
+    profileBtn.innerHTML = `
+      <img src="${photo}"
+      style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
+    `;
+
+    profileBtn.onclick = openProfile;
+
+  } else {
+
+    authButtons.style.display = "block";
+    profileBtn.style.display = "none";
+    profileBtn.innerHTML = "";
+
+  }
+
+});
 
 console.log("JEETO Firebase Connected!");
   loadLanguage();
