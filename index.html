@@ -1494,7 +1494,7 @@ if (adminPopup) {
 // RESTORE LOGIN STATE
 
 onAuthStateChanged(auth, user => {
-
+console.log("AUTH STATE:", user ? user.uid : "LOGGED OUT");
   const profileBtn = document.getElementById("profileBtn");
   const authButtons = document.getElementById("authButtons");
 
