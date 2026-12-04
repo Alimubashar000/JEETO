@@ -512,98 +512,6 @@ VIEW DETAILS
 </div>
 
 <script>
-function openMenu() {
-  const user = window.jeetoAuth?.currentUser;
-
-  document.getElementById("guestMenuItems").style.display =
-    user ? "none" : "block";
-
-  document.getElementById("userMenuItems").style.display =
-    user ? "block" : "none";
-document.getElementById("adminPanelBtn").style.display =
-    window.jeetoIsAdmin?.() ? "block" : "none";
-  document.getElementById("menuPopup").style.display = "flex";
-}
-  function openAdminPanel() {
-  if (!window.jeetoIsAdmin?.()) {
-    alert("Access Denied!");
-    return;
-  }
-
-  document.getElementById("adminPopup").style.display = "flex";
-  }
-
-  closeMenu();
-  document.getElementById("adminPopup").style.display = "flex";
-}
-
-function closeAdminPanel() {
-  document.getElementById("adminPopup").style.display = "none";
-}
-// LANGUAGE POPUP
-
-function openLanguage() {
-  document.getElementById("languagePopup").style.display = "flex";
-}
-
-function closeLanguage() {
-  document.getElementById("languagePopup").style.display = "none";
-}
-
-function setLanguage(lang) {
-  localStorage.setItem("jeetoLanguage", lang);
-  closeLanguage();
-
-  alert(lang === "ur" ? "اردو منتخب ہو گئی" : "English selected");
-}
-
-function loadLanguage() {
-  const savedLanguage = localStorage.getItem("jeetoLanguage") || "en";
-
-  console.log("JEETO Language:", savedLanguage);
-}
-
-// HELP POPUP
-
-function openHelp() {
-  document.getElementById("helpPopup").style.display = "flex";
-}
-
-function closeHelp() {
-  document.getElementById("helpPopup").style.display = "none";
-}
-
-// INFORMATION POPUP
-
-function openInfo(title, message) {
-  document.getElementById("infoTitle").innerText = title;
-  document.getElementById("infoText").innerText = message;
-  document.getElementById("infoPopup").style.display = "flex";
-}
-
-function closeInfo() {
-  document.getElementById("infoPopup").style.display = "none";
-  }
-  function showInfo(title) {
-
-  const messages = {
-    "How JEETO Works": "Explore available lucky draws and follow the entry instructions.",
-    "About JEETO": "JEETO is your luck, your chance!",
-    "Terms & Conditions": "Terms and conditions will be published soon.",
-    "Privacy Policy": "Your privacy is important to JEETO.",
-    "Contact Us": "Contact information coming soon.",
-    "My Entries": "Your entries will appear here.",
-    "Draw History": "Draw history will appear here.",
-    "Account Settings": "Account settings coming soon."
-  };
-
-  closeMenu();
-
-  openInfo(title, messages[title] || "Information coming soon.");
-  }
-function closeMenu() {
-  document.getElementById("menuPopup").style.display = "none";
-  }
 function showBike(bike) {
 
   let title = document.getElementById("popupTitle");
@@ -636,6 +544,99 @@ function showBike(bike) {
   }
 
   document.getElementById("bikePopup").style.display = "flex";
+}
+
+function openMenu() {
+  const user = window.jeetoAuth?.currentUser;
+
+  document.getElementById("guestMenuItems").style.display =
+    user ? "none" : "block";
+
+  document.getElementById("userMenuItems").style.display =
+    user ? "block" : "none";
+
+  document.getElementById("adminPanelBtn").style.display =
+    window.jeetoIsAdmin?.() ? "block" : "none";
+
+  document.getElementById("menuPopup").style.display = "flex";
+}
+
+function closeMenu() {
+  document.getElementById("menuPopup").style.display = "none";
+}
+
+function openAdminPanel() {
+  if (!window.jeetoIsAdmin?.()) {
+    alert("Access Denied!");
+    return;
+  }
+
+  closeMenu();
+  document.getElementById("adminPopup").style.display = "flex";
+}
+
+function closeAdminPanel() {
+  document.getElementById("adminPopup").style.display = "none";
+}
+
+// LANGUAGE POPUP
+
+function openLanguage() {
+  document.getElementById("languagePopup").style.display = "flex";
+}
+
+function closeLanguage() {
+  document.getElementById("languagePopup").style.display = "none";
+}
+
+function setLanguage(lang) {
+  localStorage.setItem("jeetoLanguage", lang);
+  closeLanguage();
+
+  alert(lang === "ur" ? "اردو منتخب ہو گئی" : "English selected");
+}
+
+function loadLanguage() {
+  const savedLanguage = localStorage.getItem("jeetoLanguage") || "en";
+  console.log("JEETO Language:", savedLanguage);
+}
+
+// HELP POPUP
+
+function openHelp() {
+  document.getElementById("helpPopup").style.display = "flex";
+}
+
+function closeHelp() {
+  document.getElementById("helpPopup").style.display = "none";
+}
+
+// INFORMATION POPUP
+
+function openInfo(title, message) {
+  document.getElementById("infoTitle").innerText = title;
+  document.getElementById("infoText").innerText = message;
+  document.getElementById("infoPopup").style.display = "flex";
+}
+
+function closeInfo() {
+  document.getElementById("infoPopup").style.display = "none";
+}
+
+function showInfo(title) {
+  const messages = {
+    "How JEETO Works": "Explore available lucky draws and follow the entry instructions.",
+    "About JEETO": "JEETO is your luck, your chance!",
+    "Terms & Conditions": "Terms and conditions will be published soon.",
+    "Privacy Policy": "Your privacy is important to JEETO.",
+    "Contact Us": "Contact information coming soon.",
+    "My Entries": "Your entries will appear here.",
+    "Draw History": "Draw history will appear here.",
+    "Account Settings": "Account settings coming soon."
+  };
+
+  closeMenu();
+  openInfo(title, messages[title] || "Information coming soon.");
 }
 
 function closeBike() {
