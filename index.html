@@ -867,10 +867,14 @@ profileBtn.onclick = openProfile;
   }
  }
   window.openProfile = openProfile;
-  if (window.matchMedia('(display-mode: standalone)').matches ||
-    window.navigator.standalone === true) {
+  const isInstalledApp =
+  window.matchMedia('(display-mode: standalone)').matches ||
+  window.navigator.standalone === true;
+
+if (isInstalledApp) {
   document.getElementById("downloadButton").style.display = "none";
-  }
+  document.getElementById("installGuide").style.display = "none";
+}
 </script>
 <!-- LOGIN POPUP -->
 
