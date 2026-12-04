@@ -1485,13 +1485,20 @@ if (adminPopup) {
 // RESTORE LOGIN STATE
 
 onAuthStateChanged(auth, user => {
+
   const profileBtn = document.getElementById("profileBtn");
   const authButtons = document.getElementById("authButtons");
 
-  if (!profileBtn || !authButtons) return;
+  if (!profileBtn || !authButtons) {
+    console.log("JEETO Auth Elements Not Found!");
+    return;
+  }
 
   if (user) {
-    authButtons.style.display = "none";
+
+    // LOGGED IN USER
+    authButtons.style.setProperty("display", "none", "important");
+
     profileBtn.style.display = "block";
 
     const photo = user.photoURL ||
@@ -1504,13 +1511,22 @@ onAuthStateChanged(auth, user => {
 
     profileBtn.onclick = window.openProfile;
 
+    console.log("JEETO: User Login Restored!");
+
   } else {
+
+    // LOGGED OUT USER
+    authButtons.style.removeProperty("display");
     authButtons.style.display = "block";
+
     profileBtn.style.display = "none";
     profileBtn.innerHTML = "";
-  }
-});
 
+    console.log("JEETO: Guest Mode!");
+
+  }
+
+});
 
 console.log("JEETO Firebase Connected!");
 
