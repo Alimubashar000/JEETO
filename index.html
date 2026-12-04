@@ -1521,17 +1521,26 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
-
 <div id="installGuide" style="display:none; position:fixed; inset:0; background:#000c; z-index:99999; align-items:center; justify-content:center; padding:20px;">
   <div style="background:#14251a; border:1px solid #32e875; border-radius:16px; padding:25px; width:100%; max-width:350px; color:white;">
+
     <h2 style="color:#32e875; text-align:center;">INSTALL JEETO</h2>
+
     <p style="margin:15px 0;">1. Download APK file.</p>
     <p style="margin:15px 0;">2. Open downloaded JEETO.apk.</p>
-    <p style="margin:15px 0;">3. If asked, allow installation from this source in your phone settings.</p>
+    <p style="margin:15px 0;">3. Allow installation from this source if asked.</p>
     <p style="margin:15px 0;">4. Press Install and then Open.</p>
-    <button onclick="document.getElementById('installGuide').style.display='none'" style="width:100%; background:#32e875; color:#080d09; border:0; padding:13px; border-radius:8px; font-weight:bold; margin-top:12px;">
-      GOT IT
+
+    <a href="./JEETO.apk" download
+       style="display:block; text-align:center; background:#32e875; color:#080d09; padding:14px; border-radius:8px; font-weight:bold; text-decoration:none; margin-top:15px;">
+       ⬇ DOWNLOAD JEETO APK
+    </a>
+
+    <button onclick="document.getElementById('installGuide').style.display='none'"
+      style="width:100%; background:transparent; color:white; border:1px solid #32e875; padding:13px; border-radius:8px; margin-top:12px;">
+      CLOSE
     </button>
+
   </div>
 </div>
 
