@@ -1499,8 +1499,8 @@ onAuthStateChanged(auth, user => {
   const authButtons = document.getElementById("authButtons");
 
   if (!profileBtn || !authButtons) {
-    console.log("JEETO Auth Elements Not Found!");
-    return;
+  console.error("JEETO Auth Elements Not Found!");
+  return;
   }
 
   if (user) {
