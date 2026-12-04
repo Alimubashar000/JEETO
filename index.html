@@ -867,6 +867,10 @@ profileBtn.onclick = openProfile;
   }
  }
   window.openProfile = openProfile;
+  if (window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true) {
+  document.getElementById("downloadButton").style.display = "none";
+  }
 </script>
 <!-- LOGIN POPUP -->
 
