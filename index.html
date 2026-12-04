@@ -876,13 +876,26 @@ profileBtn.onclick = openProfile;
   }
  }
   window.openProfile = openProfile;
-  const isInstalledApp =
-  window.matchMedia('(display-mode: standalone)').matches ||
-  window.navigator.standalone === true;
+function hideDownloadInApp() {
 
-if (isInstalledApp) {
-  document.getElementById("downloadButton").style.display = "none";
-  document.getElementById("installGuide").style.display = "none";
+  const isInstalledApp =
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true ||
+    document.referrer.startsWith("android-app://");
+
+  if (isInstalledApp) {
+    const downloadBtn = document.getElementById("downloadButton");
+    const guide = document.getElementById("installGuide");
+
+    if (downloadBtn) downloadBtn.style.display = "none";
+    if (guide) guide.style.display = "none";
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", hideDownloadInApp);
+} else {
+  hideDownloadInApp();
 }
 </script>
 <!-- LOGIN POPUP -->
