@@ -441,11 +441,18 @@ VIEW DETAILS
     </div>
 <hr>
 
-<h3>REGISTRATION HISTORY</h3>
-
 <div id="adminRegistrationHistory">
   <p>Registration records will appear here.</p>
 </div>
+
+<button
+  onclick="window.jeetoMigrateRegistrationHistory()"
+  style="background:#32e875;color:#080d09;padding:12px;border:0;border-radius:8px;font-weight:bold;width:100%;margin:10px 0;">
+  IMPORT OLD REGISTRATION RECORDS
+</button>
+<button
+  onclick="window.jeetoMigrateRegistrationHistory()"
+  style="background:#32e875;color:#080d09;padding:12px;border:0;border-radius:8px;font-weight:bold;
     <button class="close-popup" onclick="closeAdminPanel()">
       CLOSE ADMIN PANEL
     </button>
@@ -1856,6 +1863,69 @@ window.jeetoLoadAdminData = async function() {
       "Error loading registration history: " + error.message;
 
     throw error;
+  }
+};
+
+window.jeetoMigrateRegistrationHistory = async function() {
+  if (!window.jeetoIsAdmin?.()) {
+    alert("Access Denied!");
+    return;
+  }
+
+  const container = document.getElementById("adminRegistrationHistory");
+
+  if (!container) {
+    alert("Registration History section not found!");
+    return;
+  }
+
+  container.textContent = "Migrating old registration records...";
+
+  try {
+    const usersSnapshot = await get(ref(database, "users"));
+
+    if (!usersSnapshot.exists()) {
+      container.textContent = "No users found.";
+      return;
+    }
+
+    const users = usersSnapshot.val();
+    let added = 0;
+    let skipped = 0;
+
+    for (const [uid, user] of Object.entries(users)) {
+      const historyRef = ref(database, "registrationHistory/" + uid);
+      const existing = await get(historyRef);
+
+      if (existing.exists()) {
+        skipped++;
+        continue;
+      }
+
+      await set(historyRef, {
+        uid: uid,
+        name: user.name || "",
+        email: user.email || "",
+        phone: user.phone || "",
+        provider: user.provider || "Unknown",
+        registeredAt: user.createdAt || "Original date unavailable",
+        migratedAt: new Date().toISOString(),
+        migratedRecord: true
+      });
+
+      added++;
+    }
+
+    alert(
+      "Migration complete!\nAdded: " + added +
+      "\nAlready existed: " + skipped
+    );
+
+    await window.jeetoLoadAdminData();
+
+  } catch (error) {
+    container.textContent = "Migration Error: " + error.message;
+    alert("Migration failed: " + error.message);
   }
 };
 
