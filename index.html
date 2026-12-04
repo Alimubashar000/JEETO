@@ -439,7 +439,13 @@ VIEW DETAILS
     <div id="adminLoginHistory">
       <p>Login records will appear here.</p>
     </div>
+<hr>
 
+<h3>REGISTRATION HISTORY</h3>
+
+<div id="adminRegistrationHistory">
+  <p>Registration records will appear here.</p>
+</div>
     <button class="close-popup" onclick="closeAdminPanel()">
       CLOSE ADMIN PANEL
     </button>
@@ -1672,6 +1678,63 @@ function addAdminText(parent, label, value) {
 
 // LOAD ALL USERS AND LOGIN HISTORY
 
+  
+window.jeetoLoadRegistrationHistory = async function(snapshot = null) {
+  if (!window.jeetoIsAdmin?.()) {
+    throw new Error("Admin access denied!");
+  }
+
+  const container = document.getElementById("adminRegistrationHistory");
+
+  if (!container) {
+    throw new Error("Registration History HTML element not found!");
+  }
+
+  if (!snapshot) {
+    snapshot = await get(ref(database, "registrationHistory"));
+  }
+
+  container.replaceChildren();
+
+  if (!snapshot.exists()) {
+    container.textContent = "No registration history found.";
+    return;
+  }
+
+  const records = Object.values(snapshot.val());
+
+  records.sort((a, b) =>
+    (b.registeredAt || "").localeCompare(a.registeredAt || "")
+  );
+
+  records.forEach((record, index) => {
+    const card = document.createElement("div");
+
+    card.style.padding = "12px";
+    card.style.margin = "10px 0";
+    card.style.border = "1px solid #32e875";
+    card.style.borderRadius = "10px";
+
+    const details = [
+      `Registration #${index + 1}`,
+      `Name: ${record.name || ""}`,
+      `Email: ${record.email || ""}`,
+      `Mobile: ${record.phone || ""}`,
+      `UID: ${record.uid || ""}`,
+      `Provider: ${record.provider || ""}`,
+      `Registered: ${record.registeredAt || ""}`
+    ];
+
+    card.textContent = details.join("\n");
+    card.style.whiteSpace = "pre-wrap";
+
+    container.appendChild(card);
+  });
+};
+
+
+// ADMIN PANEL DATA LOADING
+
 window.jeetoLoadAdminData = async function() {
 
   if (!window.jeetoIsAdmin()) {
@@ -1680,24 +1743,28 @@ window.jeetoLoadAdminData = async function() {
 
   const usersBox = document.getElementById("adminUsersList");
   const historyBox = document.getElementById("adminLoginHistory");
+  const registrationBox = document.getElementById("adminRegistrationHistory");
 
-  if (!usersBox || !historyBox) {
+  if (!usersBox || !historyBox || !registrationBox) {
     throw new Error("Admin panel HTML elements not found!");
   }
 
   usersBox.textContent = "Loading users...";
   historyBox.textContent = "Loading login history...";
+  registrationBox.textContent = "Loading registration history...";
 
   try {
-    const [usersSnapshot, historySnapshot] = await Promise.all([
-      get(ref(database, "users")),
-      get(ref(database, "loginHistory"))
-    ]);
+    const [usersSnapshot, historySnapshot, registrationSnapshot] =
+      await Promise.all([
+        get(ref(database, "users")),
+        get(ref(database, "loginHistory")),
+        get(ref(database, "registrationHistory"))
+      ]);
 
     usersBox.replaceChildren();
     historyBox.replaceChildren();
 
-    // USERS
+    // REGISTERED USERS
 
     if (usersSnapshot.exists()) {
       const users = usersSnapshot.val();
@@ -1717,29 +1784,15 @@ window.jeetoLoadAdminData = async function() {
         addAdminText(card, "Created", user.createdAt);
         addAdminText(card, "Provider", user.provider);
 
-        const nameHistoryTitle = document.createElement("h4");
-        nameHistoryTitle.textContent = "NAME CHANGE HISTORY";
-        card.appendChild(nameHistoryTitle);
+        const title = document.createElement("h4");
+        title.textContent = "NAME CHANGE HISTORY";
+        card.appendChild(title);
 
         if (user.nameHistory) {
           Object.values(user.nameHistory).forEach(item => {
-            addAdminText(
-              card,
-              "Old Name",
-              item.oldName
-            );
-
-            addAdminText(
-              card,
-              "New Name",
-              item.newName
-            );
-
-            addAdminText(
-              card,
-              "Changed At",
-              item.changedAt
-            );
+            addAdminText(card, "Old Name", item.oldName);
+            addAdminText(card, "New Name", item.newName);
+            addAdminText(card, "Changed At", item.changedAt);
           });
         } else {
           addAdminText(card, "Name History", "No changes");
@@ -1791,9 +1844,17 @@ window.jeetoLoadAdminData = async function() {
       historyBox.textContent = "No login history found.";
     }
 
+
+    // REGISTRATION HISTORY
+
+    await window.jeetoLoadRegistrationHistory(registrationSnapshot);
+
   } catch (error) {
     usersBox.textContent = "Error loading users: " + error.message;
     historyBox.textContent = "Error loading login history.";
+    registrationBox.textContent =
+      "Error loading registration history: " + error.message;
+
     throw error;
   }
 };
