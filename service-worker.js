@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "jeeto-v1";
+const CACHE_NAME = "jeeto-v2";
 
 const FILES_TO_CACHE = [
   "./",
