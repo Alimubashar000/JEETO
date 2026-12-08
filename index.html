@@ -8,21 +8,25 @@
 <meta http-equiv="Expires" content="0">
 <title>JEETO - Lucky Draw</title>
 <link rel="manifest" href="manifest.json">
-<style>
-  #authButtons {
+<script>
+  document.documentElement.classList.add("jeeto-loading");
+</script>
+  <style>
+#authButtons {
   display: none;
 }
 
-body:not(.auth-ready) #authButtons {
-  visibility: hidden !important;
-}
-
 #profileBtn {
-  visibility: hidden !important;
+  visibility: hidden;
 }
 
 body.auth-ready #profileBtn {
-  visibility: visible !important;
+  visibility: visible;
+}
+
+html.jeeto-loading #authButtons,
+html.jeeto-loading #profileBtn {
+  visibility: hidden !important;
 }
 * {
   margin: 0;
