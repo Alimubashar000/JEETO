@@ -1558,6 +1558,7 @@ console.log("AUTH STATE:", user ? user.uid : "LOGGED OUT");
 
   }
 document.body.classList.add("auth-ready");
+  document.documentElement.classList.remove("jeeto-loading");
 });
 
 console.log("JEETO Firebase Connected!");
