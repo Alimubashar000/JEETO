@@ -11,13 +11,18 @@
 <style>
   #authButtons {
   display: none;
-  }
-  #profileBtn {
-  visibility: hidden;
+}
+
+body:not(.auth-ready) #authButtons {
+  visibility: hidden !important;
+}
+
+#profileBtn {
+  visibility: hidden !important;
 }
 
 body.auth-ready #profileBtn {
-  visibility: visible;
+  visibility: visible !important;
 }
 * {
   margin: 0;
