@@ -17,16 +17,17 @@
   })();
 </script>
   <style>
-#authButtons {
-  display: none;
+#authButtons,
+#profileBtn {
+  visibility: hidden;
 }
 
-#profileBtn {
-  display: none;
+html.auth-out #authButtons {
+  visibility: visible;
 }
 
 html.auth-in #profileBtn {
-  display: block;
+  visibility: visible;
 }
 * {
   margin: 0;
