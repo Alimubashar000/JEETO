@@ -8,6 +8,8 @@
 <meta http-equiv="Expires" content="0">
 <title>JEETO - Lucky Draw</title>
 <link rel="manifest" href="manifest.json">
+
+<!-- Pehli paint se pehle auth state set karta hai (blink rokta hai) -->
 <script>
   (function () {
     var last = null;
@@ -16,248 +18,251 @@
     document.documentElement.classList.add(cls);
   })();
 </script>
-  <style>
-#authButtons,
-#profileBtn {
-  visibility: hidden;
-}
 
-html.auth-out #authButtons {
-  visibility: visible;
-}
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
 
-html.auth-in #profileBtn {
-  visibility: visible;
-}
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+  body {
+    background: #080d09;
+    color: white;
+    font-family: Arial, sans-serif;
+  }
 
-body {
-  background: #080d09;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  background: #101812;
-  padding: 22px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #32e875;
-}
-
-.logo {
-  color: #32e875;
-  font-size: 30px;
-  font-weight: bold;
-}
-
-.menu {
-  font-size: 27px;
-  color: #32e875;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 5px;
-}
-
-.hero {
-  text-align: center;
-  padding: 55px 15px 35px;
-}
-
-.hero h1 {
-  font-size: 34px;
-  margin-bottom: 15px;
-}
-
-.hero span {
-  color: #32e875;
-}
-
-.hero p {
-  color: #aaa;
-  line-height: 1.6;
-}
-
-.prize {
-  background: #14251a;
-  border: 1px solid #32e875;
-  border-radius: 18px;
-  margin: 20px;
-  padding: 25px 15px;
-  text-align: center;
-}
-
-.prize h2 {
-  color: #32e875;
-  font-size: 23px;
-}
-
-.bike-img {
-  width: 100%;
-  max-width: 280px;
-  height: 180px;
-  object-fit: contain;
-  margin: 15px auto;
-  display: block;
-}
-
-.prize p {
-  color: #bbb;
-  margin: 12px;
-}
-
-.prize button {
-  background: #32e875;
-  color: #071009;
-  border: none;
-  padding: 13px 28px;
-  border-radius: 8px;
-  font-weight: bold;
-  margin-top: 12px;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #888;
-}
-
-/* BIKE POPUP */
-
-.popup {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.85);
-  z-index: 999;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-}
-
-.popup-content {
-  background: #14251a;
-  border: 2px solid #32e875;
-  border-radius: 18px;
-  padding: 25px;
-  width: 100%;
-  max-width: 400px;
-  text-align: center;
-}
-
-.popup-content h2 {
-  color: #32e875;
-  margin-bottom: 15px;
-}
-
-.close-popup {
-  background: #32e875;
-  color: black;
-  border: none;
-  padding: 12px 30px;
-  border-radius: 8px;
-  margin-top: 20px;
-  font-weight: bold;
-}
-.login-btn {
-  background: #32e875;
-  color: #071009;
-  border: none;
-  padding: 10px 16px;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
-}
-#loginPopup input {
-  width: 100%;
-  padding: 14px;
-  margin: 10px 0;
-  background: #080d09;
-  color: white;
-  border: 1px solid #32e875;
-  border-radius: 8px;
-  outline: none;
-  font-size: 15px;
-}
-
-#loginPopup button {
-  width: 100%;
-  margin-top: 12px;
-  cursor: pointer;
-}
-/* JEETO SIGNUP DESIGN */
-
-#signupPopup .popup-content {
-  background: linear-gradient(145deg, #14251a, #080d09);
-  border: 2px solid #32e875;
-  border-radius: 22px;
-  padding: 28px 22px;
-  box-shadow: 0 0 25px rgba(50,232,117,0.25);
-}
-
-#signupPopup h2 {
-  color: #32e875;
-  font-size: 26px;
-  margin-bottom: 22px;
-  text-shadow: 0 0 12px rgba(50,232,117,0.5);
-}
-
-#signupPopup input {
-  width: 100%;
-  padding: 15px;
-  margin: 9px 0;
-  background: #080d09;
-  color: white;
-  border: 1px solid #287b48;
-  border-radius: 10px;
-  font-size: 15px;
-  outline: none;
-}
-
-#signupPopup input:focus {
-  border-color: #32e875;
-  box-shadow: 0 0 10px rgba(50,232,117,0.3);
-}
-
-#signupPopup input::placeholder {
-  color: #999;
-}
-
-#signupPopup button {
-  width: 100%;
-  padding: 14px;
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: bold;
-}
-
-#signupPopup button:first-of-type {
-  background: linear-gradient(90deg, #32e875, #b5ff47);
-  color: #071009;
-}
-
-#signupPopup button:last-of-type {
-  background: #26362b;
-  color: white;
-  border: 1px solid #32e875;
-}
+  /* ===== AUTH VISIBILITY (blink fix) ===== */
+  #authButtons,
   #profileBtn {
-  width: 45px;
-  height: 45px;
-  border-radius: 50%;
-  border: 2px solid #32e875;
-  background: #14251a;
-  color: #32e875;
-  font-size: 12px;
-  font-weight: bold;
-  overflow: hidden;
-  cursor: pointer;
+    visibility: hidden;
+  }
+
+  html.auth-out #authButtons {
+    visibility: visible;
+  }
+
+  html.auth-in #profileBtn {
+    visibility: visible;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: #101812;
+    padding: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #32e875;
+  }
+
+  .logo {
+    color: #32e875;
+    font-size: 30px;
+    font-weight: bold;
+  }
+
+  .menu {
+    font-size: 27px;
+    color: #32e875;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+  }
+
+  #profileBtn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 2px solid #32e875;
+    background: #14251a;
+    color: #32e875;
+    font-size: 12px;
+    font-weight: bold;
+    overflow: hidden;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    text-align: center;
+    padding: 55px 15px 35px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+    margin-bottom: 15px;
+  }
+
+  .hero span { color: #32e875; }
+
+  .hero p {
+    color: #aaa;
+    line-height: 1.6;
+  }
+
+  /* ===== PRIZE CARDS ===== */
+  .prize {
+    background: #14251a;
+    border: 1px solid #32e875;
+    border-radius: 18px;
+    margin: 20px;
+    padding: 25px 15px;
+    text-align: center;
+  }
+
+  .prize h2 {
+    color: #32e875;
+    font-size: 23px;
+  }
+
+  .bike-img {
+    width: 100%;
+    max-width: 280px;
+    height: 180px;
+    object-fit: contain;
+    margin: 15px auto;
+    display: block;
+  }
+
+  .prize p {
+    color: #bbb;
+    margin: 12px;
+  }
+
+  .prize button {
+    background: #32e875;
+    color: #071009;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 12px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 25px;
+    color: #888;
+  }
+
+  /* ===== POPUPS ===== */
+  .popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .popup-content {
+    background: #14251a;
+    border: 2px solid #32e875;
+    border-radius: 18px;
+    padding: 25px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+  }
+
+  .popup-content h2 {
+    color: #32e875;
+    margin-bottom: 15px;
+  }
+
+  .close-popup {
+    background: #32e875;
+    color: black;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    margin-top: 20px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .login-btn {
+    background: #32e875;
+    color: #071009;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  /* LOGIN popup */
+  #loginPopup input {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    background: #080d09;
+    color: white;
+    border: 1px solid #32e875;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+  }
+
+  #loginPopup button {
+    width: 100%;
+    margin-top: 12px;
+    cursor: pointer;
+  }
+
+  /* SIGNUP popup */
+  #signupPopup .popup-content {
+    background: linear-gradient(145deg, #14251a, #080d09);
+    border: 2px solid #32e875;
+    border-radius: 22px;
+    padding: 28px 22px;
+    box-shadow: 0 0 25px rgba(50, 232, 117, 0.25);
+  }
+
+  #signupPopup h2 {
+    color: #32e875;
+    font-size: 26px;
+    margin-bottom: 22px;
+    text-shadow: 0 0 12px rgba(50, 232, 117, 0.5);
+  }
+
+  #signupPopup input {
+    width: 100%;
+    padding: 15px;
+    margin: 9px 0;
+    background: #080d09;
+    color: white;
+    border: 1px solid #287b48;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+  }
+
+  #signupPopup input:focus {
+    border-color: #32e875;
+    box-shadow: 0 0 10px rgba(50, 232, 117, 0.3);
+  }
+
+  #signupPopup input::placeholder { color: #999; }
+
+  #signupPopup button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+  }
+
+  #signupPopup button:first-of-type {
+    background: linear-gradient(90deg, #32e875, #b5ff47);
+    color: #071009;
+  }
+
+  #signupPopup button:last-of-type {
+    background: #26362b;
+    color: white;
+    border: 1px solid #32e875;
   }
 </style>
 </head>
@@ -267,8 +272,7 @@ footer {
 <header>
   <div class="logo">JEETO</div>
 
-  <button id="profileBtn" style="display:none;" onclick="openProfile()">
-  </button>
+  <button id="profileBtn" onclick="openProfile()" aria-label="My profile"></button>
 
   <button class="menu" onclick="openMenu()" aria-label="Open menu">☰</button>
 </header>
@@ -277,6 +281,7 @@ footer {
   <h1>YOUR LUCK.<br><span>YOUR CHANCE.</span></h1>
   <p>Dream Big. Win Big.<br>Welcome to JEETO</p>
 </section>
+
 <div id="downloadButton" style="text-align:center; padding:15px;">
   <button onclick="document.getElementById('installGuide').style.display='flex'"
     style="background:#32e875; color:#080d09; padding:14px 30px; border:0; border-radius:10px; font-weight:bold;">
@@ -285,120 +290,68 @@ footer {
 </div>
 
 <div id="authButtons" style="text-align:center; padding:20px;">
-
-  <button class="login-btn" onclick="openLogin()">
-    LOGIN
-  </button>
-
-  <button class="login-btn" onclick="openSignup()" style="margin-left:10px;">
-    REGISTER
-  </button>
-
+  <button class="login-btn" onclick="openLogin()">LOGIN</button>
+  <button class="login-btn" onclick="openSignup()" style="margin-left:10px;">REGISTER</button>
 </div>
 
 <section class="prize">
   <h2>HONDA CD 70</h2>
-
-  <img class="bike-img"
-  src="https://www.atlashonda.com.pk/wp-content/uploads/2026/09/CD70-Blue.webp">
-
-  <h3 style="color:#32e875;margin:15px;">
-    TECHNICAL DETAILS
-  </h3>
-
+  <img class="bike-img" src="https://www.atlashonda.com.pk/wp-content/uploads/2026/09/CD70-Blue.webp" alt="Honda CD 70">
+  <h3 style="color:#32e875;margin:15px;">TECHNICAL DETAILS</h3>
   <p>⚙️ Engine: 72 cm³</p>
   <p>🔧 Transmission: 4 Speed</p>
   <p>⛽ Fuel Tank: 8.5 Litres</p>
   <p>🔑 Starting: Kick Start</p>
   <p>⚖️ Dry Weight: 82 kg</p>
-
-  <button onclick="showBike('cd70')">
-VIEW DETAILS
-</button>
+  <button onclick="showBike('cd70')">VIEW DETAILS</button>
 </section>
 
 <section class="prize">
   <h2>HONDA CG 125</h2>
-
-  <img class="bike-img"
-  src="https://www.atlashonda.com.pk/wp-content/uploads/2021/04/CG125-Black-1000x1000-1.webp">
-
-  <h3 style="color:#32e875;margin:15px;">
-    TECHNICAL DETAILS
-  </h3>
-
+  <img class="bike-img" src="https://www.atlashonda.com.pk/wp-content/uploads/2021/04/CG125-Black-1000x1000-1.webp" alt="Honda CG 125">
+  <h3 style="color:#32e875;margin:15px;">TECHNICAL DETAILS</h3>
   <p>⚙️ Engine: 124.1 cm³</p>
   <p>🔧 Transmission: 4 Speed</p>
   <p>⛽ Fuel Tank: 9.2 Litres</p>
   <p>🔑 Starting: Kick Start</p>
   <p>⚖️ Dry Weight: 100 kg</p>
-
-  <button onclick="showBike('cg125')">
-VIEW DETAILS
-</button>
+  <button onclick="showBike('cg125')">VIEW DETAILS</button>
 </section>
 
+<footer>© 2026 JEETO. All Rights Reserved.</footer>
 
-
-<footer>
-  © 2026 JEETO. All Rights Reserved.
-</footer>
-  <!-- LANGUAGE POPUP -->
-
+<!-- LANGUAGE POPUP -->
 <div class="popup" id="languagePopup">
   <div class="popup-content">
     <h2>SELECT LANGUAGE</h2>
-
-    <button class="close-popup" onclick="setLanguage('en')">
-      ENGLISH
-    </button>
-
-    <button class="close-popup" onclick="setLanguage('ur')">
-      اردو
-    </button>
-
-    <button class="close-popup" onclick="closeLanguage()">
-      CLOSE
-    </button>
+    <button class="close-popup" onclick="setLanguage('en')">ENGLISH</button>
+    <button class="close-popup" onclick="setLanguage('ur')">اردو</button>
+    <button class="close-popup" onclick="closeLanguage()">CLOSE</button>
   </div>
 </div>
 
 <!-- HELP POPUP -->
-
 <div class="popup" id="helpPopup">
   <div class="popup-content">
     <h2>HELP & SUPPORT</h2>
-
-    <p style="margin:15px 0;color:#bbb;">
-      Need help using JEETO? Contact our support team.
-    </p>
-
+    <p style="margin:15px 0;color:#bbb;">Need help using JEETO? Contact our support team.</p>
     <p style="color:#32e875;">Support: Coming Soon</p>
-
-    <button class="close-popup" onclick="closeHelp()">
-      CLOSE
-    </button>
+    <button class="close-popup" onclick="closeHelp()">CLOSE</button>
   </div>
 </div>
 
 <!-- INFORMATION POPUP -->
-
 <div class="popup" id="infoPopup">
   <div class="popup-content">
     <h2 id="infoTitle">JEETO</h2>
     <p id="infoText" style="color:#bbb;line-height:1.6;"></p>
-
-    <button class="close-popup" onclick="closeInfo()">
-      CLOSE
-    </button>
+    <button class="close-popup" onclick="closeInfo()">CLOSE</button>
   </div>
 </div>
-  
-<!-- JEETO MENU POPUP -->
 
+<!-- MENU POPUP -->
 <div class="popup" id="menuPopup">
   <div class="popup-content">
-
     <h2>JEETO MENU</h2>
 
     <div id="guestMenuItems">
@@ -415,12 +368,7 @@ VIEW DETAILS
       <button class="close-popup" onclick="openProfile()">MY PROFILE</button>
       <button class="close-popup" onclick="showInfo('My Entries')">MY ENTRIES</button>
       <button class="close-popup" onclick="showInfo('Draw History')">DRAW HISTORY</button>
-
-      <button id="adminPanelBtn" class="close-popup"
-      onclick="openAdminPanel()" style="display:none;">
-        ADMIN PANEL
-      </button>
-
+      <button id="adminPanelBtn" class="close-popup" onclick="openAdminPanel()" style="display:none;">ADMIN PANEL</button>
       <button class="close-popup" onclick="openLanguage()">LANGUAGE</button>
       <button class="close-popup" onclick="openHelp()">HELP & SUPPORT</button>
       <button class="close-popup" onclick="showInfo('Account Settings')">ACCOUNT SETTINGS</button>
@@ -428,1142 +376,884 @@ VIEW DETAILS
     </div>
 
     <button class="close-popup" onclick="closeMenu()">CLOSE</button>
-
   </div>
 </div>
-  <!-- JEETO ADMIN POPUP -->
 
+<!-- ADMIN POPUP -->
 <div class="popup" id="adminPopup">
   <div class="popup-content">
-
     <h2>JEETO ADMIN PANEL</h2>
     <p>DRAW INFORMATION MANAGEMENT</p>
-
     <hr>
-
     <h3>REGISTERED USERS</h3>
-    <div id="adminUsersList">
-      <p>Users records will appear here.</p>
-    </div>
-
+    <div id="adminUsersList"><p>Users records will appear here.</p></div>
     <hr>
-
     <h3>LOGIN HISTORY</h3>
-    <div id="adminLoginHistory">
-      <p>Login records will appear here.</p>
-    </div>
-
+    <div id="adminLoginHistory"><p>Login records will appear here.</p></div>
     <hr>
-
     <h3>REGISTRATION HISTORY</h3>
-    <div id="adminRegistrationHistory">
-      <p>Registration records will appear here.</p>
-    </div>
+    <div id="adminRegistrationHistory"><p>Registration records will appear here.</p></div>
 
-    <button
-      onclick="window.jeetoMigrateRegistrationHistory()"
+    <button onclick="window.jeetoMigrateRegistrationHistory()"
       style="background:#32e875;color:#080d09;padding:12px;border:0;border-radius:8px;font-weight:bold;width:100%;margin:10px 0;">
       IMPORT OLD REGISTRATION RECORDS
     </button>
 
-    <button class="close-popup" onclick="closeAdminPanel()">
-      CLOSE ADMIN PANEL
-    </button>
-
+    <button class="close-popup" onclick="closeAdminPanel()">CLOSE ADMIN PANEL</button>
   </div>
 </div>
-<!-- PROFILE POPUP -->
 
+<!-- PROFILE POPUP -->
 <div class="popup" id="profilePopup">
   <div class="popup-content">
-
     <h2>MY PROFILE</h2>
-
-    <img id="profilePhoto"
-    src=""
-    style="width:100px;height:100px;border-radius:50%;border:2px solid #32e875;object-fit:cover;">
-<button class="close-popup" onclick="changeProfilePhoto()">
-  CHANGE PHOTO
-</button>
+    <img id="profilePhoto" src=""
+      style="width:100px;height:100px;border-radius:50%;border:2px solid #32e875;object-fit:cover;">
+    <button class="close-popup" onclick="changeProfilePhoto()">CHANGE PHOTO</button>
     <h3 id="profileName" style="margin:15px 0;"></h3>
-
     <p id="profileEmail" style="color:#aaa;"></p>
-    <p id="profilePhone" style="color:#aaa;margin-top:12px;">
-  Mobile: Not Added
-    </p>
-    <p id="profileUID" style="color:#32e875;margin-top:12px;font-size:12px;">
-  User ID:
-    </p>
-    <button class="close-popup" onclick="logoutUser()">
-  LOG OUT
-    </button>
-<button class="close-popup" onclick="editProfile()">
-  EDIT PROFILE
-</button>
-    <button class="close-popup" onclick="closeProfile()">
-      CLOSE
-    </button>
-
+    <p id="profilePhone" style="color:#aaa;margin-top:12px;">Mobile: Not Added</p>
+    <p id="profileUID" style="color:#32e875;margin-top:12px;font-size:12px;">User ID:</p>
+    <button class="close-popup" onclick="editProfile()">EDIT PROFILE</button>
+    <button class="close-popup" onclick="logoutUser()">LOG OUT</button>
+    <button class="close-popup" onclick="closeProfile()">CLOSE</button>
   </div>
 </div>
+
 <!-- BIKE DETAILS POPUP -->
-
 <div class="popup" id="bikePopup">
-
   <div class="popup-content">
-
     <h2 id="popupTitle">BIKE DETAILS</h2>
-
     <div id="popupDetails"></div>
-
-    <button class="close-popup"
-    onclick="closeBike()">
-      CLOSE
-    </button>
-
+    <button class="close-popup" onclick="closeBike()">CLOSE</button>
   </div>
 </div>
 
+<!-- LOGIN POPUP -->
+<div class="popup" id="loginPopup">
+  <div class="popup-content">
+    <h2>JEETO LOGIN</h2>
+    <input type="text" id="loginId" placeholder="Email or Mobile Number">
+    <input type="password" id="loginPassword" placeholder="Password">
+
+    <button class="close-popup" onclick="loginUser()">LOGIN</button>
+    <button class="close-popup" onclick="googleLogin()">CONTINUE WITH GOOGLE</button>
+    <button class="close-popup" onclick="openSignup()">CREATE NEW ACCOUNT</button>
+    <button class="close-popup" onclick="forgotPassword()">FORGOT PASSWORD?</button>
+  </div>
+</div>
+
+<!-- SIGNUP POPUP -->
+<div class="popup" id="signupPopup">
+  <div class="popup-content">
+    <h2>CREATE ACCOUNT</h2>
+    <input type="text" id="signupName" placeholder="Full Name">
+    <input type="email" id="signupEmail" placeholder="Email Address">
+    <input type="tel" id="signupPhone" placeholder="Mobile Number">
+    <input type="password" id="signupPassword" placeholder="Create Password">
+    <input type="password" id="confirmPassword" placeholder="Confirm Password">
+
+    <button class="close-popup" onclick="registerUser()">CREATE ACCOUNT</button>
+    <button class="close-popup" onclick="closeSignup()">CLOSE</button>
+  </div>
+</div>
+
+<!-- INSTALL GUIDE -->
+<div id="installGuide" style="display:none; position:fixed; inset:0; background:#000c; z-index:99999; align-items:center; justify-content:center; padding:20px;">
+  <div style="background:#14251a; border:1px solid #32e875; border-radius:16px; padding:25px; width:100%; max-width:350px; color:white;">
+    <h2 style="color:#32e875; text-align:center;">INSTALL JEETO</h2>
+    <p style="margin:15px 0;">1. Download APK file.</p>
+    <p style="margin:15px 0;">2. Open downloaded JEETO.apk.</p>
+    <p style="margin:15px 0;">3. Allow installation from this source if asked.</p>
+    <p style="margin:15px 0;">4. Press Install and then Open.</p>
+    <a href="./JEETO.apk" download
+       style="display:block; text-align:center; background:#32e875; color:#080d09; padding:14px; border-radius:8px; font-weight:bold; text-decoration:none; margin-top:15px;">
+       ⬇ DOWNLOAD JEETO APK
+    </a>
+    <button onclick="document.getElementById('installGuide').style.display='none'"
+      style="width:100%; background:transparent; color:white; border:1px solid #32e875; padding:13px; border-radius:8px; margin-top:12px;">
+      CLOSE
+    </button>
+  </div>
+</div>
+
+<!-- UI SCRIPTS (non-module) -->
 <script>
-function showBike(bike) {
+  /* ---------- BIKE ---------- */
+  function showBike(bike) {
+    const title = document.getElementById("popupTitle");
+    const details = document.getElementById("popupDetails");
 
-  let title = document.getElementById("popupTitle");
-  let details = document.getElementById("popupDetails");
-
-  if (bike === "cd70") {
-
-    title.innerText = "HONDA CD 70";
-
-    details.innerHTML = `
-      <p>Engine: 72 cm³</p>
-      <p>Transmission: 4 Speed</p>
-      <p>Fuel Tank: 8.5 Litres</p>
-      <p>Starting: Kick Start</p>
-      <p>Dry Weight: 82 kg</p>
-    `;
-
-  } else {
-
-    title.innerText = "HONDA CG 125";
-
-    details.innerHTML = `
-      <p>Engine: 124.1 cm³</p>
-      <p>Transmission: 4 Speed</p>
-      <p>Fuel Tank: 9.2 Litres</p>
-      <p>Starting: Kick Start</p>
-      <p>Dry Weight: 100 kg</p>
-    `;
-
+    if (bike === "cd70") {
+      title.innerText = "HONDA CD 70";
+      details.innerHTML = `
+        <p>Engine: 72 cm³</p>
+        <p>Transmission: 4 Speed</p>
+        <p>Fuel Tank: 8.5 Litres</p>
+        <p>Starting: Kick Start</p>
+        <p>Dry Weight: 82 kg</p>`;
+    } else {
+      title.innerText = "HONDA CG 125";
+      details.innerHTML = `
+        <p>Engine: 124.1 cm³</p>
+        <p>Transmission: 4 Speed</p>
+        <p>Fuel Tank: 9.2 Litres</p>
+        <p>Starting: Kick Start</p>
+        <p>Dry Weight: 100 kg</p>`;
+    }
+    document.getElementById("bikePopup").style.display = "flex";
   }
 
-  document.getElementById("bikePopup").style.display = "flex";
-}
-
-function openMenu() {
-  const user = window.jeetoAuth?.currentUser;
-
-  document.getElementById("guestMenuItems").style.display =
-    user ? "none" : "block";
-
-  document.getElementById("userMenuItems").style.display =
-    user ? "block" : "none";
-
-  document.getElementById("adminPanelBtn").style.display =
-    window.jeetoIsAdmin?.() ? "block" : "none";
-
-  document.getElementById("menuPopup").style.display = "flex";
-}
-
-function closeMenu() {
-  document.getElementById("menuPopup").style.display = "none";
-}
-
-function openAdminPanel() {
-  if (!window.jeetoIsAdmin?.()) {
-    alert("Access Denied!");
-    return;
+  function closeBike() {
+    document.getElementById("bikePopup").style.display = "none";
   }
 
-  closeMenu();
-  document.getElementById("adminPopup").style.display = "flex";
-}
+  /* ---------- MENU ---------- */
+  function openMenu() {
+    const user = window.jeetoAuth?.currentUser;
 
-function closeAdminPanel() {
-  document.getElementById("adminPopup").style.display = "none";
-}
+    document.getElementById("guestMenuItems").style.display = user ? "none" : "block";
+    document.getElementById("userMenuItems").style.display = user ? "block" : "none";
+    document.getElementById("adminPanelBtn").style.display = window.jeetoIsAdmin?.() ? "block" : "none";
+    document.getElementById("menuPopup").style.display = "flex";
+  }
 
-// LANGUAGE POPUP
+  function closeMenu() {
+    document.getElementById("menuPopup").style.display = "none";
+  }
 
-function openLanguage() {
-  document.getElementById("languagePopup").style.display = "flex";
-}
-
-function closeLanguage() {
-  document.getElementById("languagePopup").style.display = "none";
-}
-
-function setLanguage(lang) {
-  localStorage.setItem("jeetoLanguage", lang);
-  closeLanguage();
-
-  alert(lang === "ur" ? "اردو منتخب ہو گئی" : "English selected");
-}
-
-function loadLanguage() {
-  const savedLanguage = localStorage.getItem("jeetoLanguage") || "en";
-  console.log("JEETO Language:", savedLanguage);
-}
-
-// HELP POPUP
-
-function openHelp() {
-  document.getElementById("helpPopup").style.display = "flex";
-}
-
-function closeHelp() {
-  document.getElementById("helpPopup").style.display = "none";
-}
-
-// INFORMATION POPUP
-
-function openInfo(title, message) {
-  document.getElementById("infoTitle").innerText = title;
-  document.getElementById("infoText").innerText = message;
-  document.getElementById("infoPopup").style.display = "flex";
-}
-
-function closeInfo() {
-  document.getElementById("infoPopup").style.display = "none";
-}
-
-function showInfo(title) {
-  const messages = {
-    "How JEETO Works": "Explore available lucky draws and follow the entry instructions.",
-    "About JEETO": "JEETO is your luck, your chance!",
-    "Terms & Conditions": "Terms and conditions will be published soon.",
-    "Privacy Policy": "Your privacy is important to JEETO.",
-    "Contact Us": "Contact information coming soon.",
-    "My Entries": "Your entries will appear here.",
-    "Draw History": "Draw history will appear here.",
-    "Account Settings": "Account settings coming soon."
-  };
-
-  closeMenu();
-  openInfo(title, messages[title] || "Information coming soon.");
-}
-
-function closeBike() {
-  document.getElementById("bikePopup").style.display = "none";
-}
-  async function logoutUser() {
-  try {
-    await window.jeetoSignOut();
-    closeProfile();
+  /* ---------- ADMIN ---------- */
+  function openAdminPanel() {
+    if (!window.jeetoIsAdmin?.()) {
+      alert("Access Denied!");
+      return;
+    }
     closeMenu();
-    alert("You are logged out!");
-  } catch (error) {
-    alert("Logout Error: " + error.message);
+    document.getElementById("adminPopup").style.display = "flex";
   }
+
+  function closeAdminPanel() {
+    document.getElementById("adminPopup").style.display = "none";
   }
-function openLogin() {
-  document.getElementById("loginPopup").style.display = "flex";
-}
 
-async function openProfile() {
-  const user = window.jeetoAuth.currentUser;
-
-  if (!user) return;
-
-  document.getElementById("profileName").innerText =
-    user.displayName || "JEETO User";
-
-  document.getElementById("profileEmail").innerText =
-    user.email || "";
-document.getElementById("profileUID").innerText =
-    "User ID: " + user.uid;
-  document.getElementById("profilePhoto").src =
-    user.photoURL ||
-    "https://ui-avatars.com/api/?name=" +
-    encodeURIComponent(user.displayName || "User") +
-    "&background=14251a&color=32e875";
-
-  document.getElementById("profilePopup").style.display = "flex";
-
-  try {
-    const data = await window.jeetoGetUserData(user.uid);
-
-    document.getElementById("profilePhone").innerText =
-      "Mobile: " + (data?.phone || "Not Added");
-
-  } catch (error) {
-    console.log("Profile Data Error:", error);
+  /* ---------- LANGUAGE ---------- */
+  function openLanguage() {
+    document.getElementById("languagePopup").style.display = "flex";
   }
-}
 
-
-function closeProfile() {
-  document.getElementById("profilePopup").style.display = "none";
-}
-
-async function editProfile() {
-  const user = window.jeetoAuth.currentUser;
-
-  if (!user) return;
-
-  const newName = prompt("Enter your new name:", user.displayName || "");
-
-  if (!newName || !newName.trim()) return;
-
-  try {
-    await window.jeetoUpdateName(newName.trim());
-
-    document.getElementById("profileName").innerText = newName.trim();
-
-    alert("Profile name updated successfully! 😍");
-
-  } catch (error) {
-    alert("Update Error: " + error.message);
+  function closeLanguage() {
+    document.getElementById("languagePopup").style.display = "none";
   }
-}
 
-function changeProfilePhoto() {
-  const input = document.createElement("input");
-  input.type = "file";
-  input.accept = "image/*";
+  function setLanguage(lang) {
+    localStorage.setItem("jeetoLanguage", lang);
+    closeLanguage();
+    alert(lang === "ur" ? "اردو منتخب ہو گئی" : "English selected");
+  }
 
-  input.onchange = async function() {
-    const file = input.files[0];
-    if (!file) return;
+  function loadLanguage() {
+    const savedLanguage = localStorage.getItem("jeetoLanguage") || "en";
+    console.log("JEETO Language:", savedLanguage);
+  }
+
+  /* ---------- HELP ---------- */
+  function openHelp() {
+    document.getElementById("helpPopup").style.display = "flex";
+  }
+
+  function closeHelp() {
+    document.getElementById("helpPopup").style.display = "none";
+  }
+
+  /* ---------- INFO ---------- */
+  function openInfo(title, message) {
+    document.getElementById("infoTitle").innerText = title;
+    document.getElementById("infoText").innerText = message;
+    document.getElementById("infoPopup").style.display = "flex";
+  }
+
+  function closeInfo() {
+    document.getElementById("infoPopup").style.display = "none";
+  }
+
+  function showInfo(title) {
+    const messages = {
+      "How JEETO Works": "Explore available lucky draws and follow the entry instructions.",
+      "About JEETO": "JEETO is your luck, your chance!",
+      "Terms & Conditions": "Terms and conditions will be published soon.",
+      "Privacy Policy": "Your privacy is important to JEETO.",
+      "Contact Us": "Contact information coming soon.",
+      "My Entries": "Your entries will appear here.",
+      "Draw History": "Draw history will appear here.",
+      "Account Settings": "Account settings coming soon."
+    };
+    closeMenu();
+    openInfo(title, messages[title] || "Information coming soon.");
+  }
+
+  /* ---------- LOGIN / SIGNUP UI ---------- */
+  function openLogin() {
+    document.getElementById("loginPopup").style.display = "flex";
+  }
+
+  function closeLogin() {
+    document.getElementById("loginPopup").style.display = "none";
+  }
+
+  function openSignup() {
+    closeLogin();
+    document.getElementById("signupPopup").style.display = "flex";
+  }
+
+  function closeSignup() {
+    document.getElementById("signupPopup").style.display = "none";
+  }
+
+  /* ---------- PROFILE ---------- */
+  async function openProfile() {
+    const user = window.jeetoAuth.currentUser;
+    if (!user) return;
+
+    document.getElementById("profileName").innerText = user.displayName || "JEETO User";
+    document.getElementById("profileEmail").innerText = user.email || "";
+    document.getElementById("profileUID").innerText = "User ID: " + user.uid;
+    document.getElementById("profilePhoto").src =
+      user.photoURL ||
+      "https://ui-avatars.com/api/?name=" +
+      encodeURIComponent(user.displayName || "User") +
+      "&background=14251a&color=32e875";
+
+    document.getElementById("profilePopup").style.display = "flex";
 
     try {
-      const photoURL = await window.jeetoUploadPhoto(file);
-
-      document.getElementById("profilePhoto").src = photoURL;
-
-      const profileBtn = document.getElementById("profileBtn");
-
-      profileBtn.innerHTML = `<img src="${photoURL}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
-
-      alert("Profile photo updated successfully! 😍");
-
+      const data = await window.jeetoGetUserData(user.uid);
+      document.getElementById("profilePhone").innerText = "Mobile: " + (data?.phone || "Not Added");
     } catch (error) {
-      alert("Photo Upload Error: " + error.message);
+      console.log("Profile Data Error:", error);
     }
-  };
-
-  input.click();
-}
-  async function googleLogin() {
-  try {
-    const user = await window.jeetoGoogleLogin();
-    await window.jeetoSaveGoogleUser(user);
-    closeLogin();
-    alert("Welcome to JEETO! 😍");
-  } catch (error) {
-    alert("Google Login Error: " + error.message);
-  }
-  }
-function closeLogin() {
-  document.getElementById("loginPopup").style.display = "none";
-}
-function openSignup() {
-  document.getElementById("loginPopup").style.display = "none";
-  document.getElementById("signupPopup").style.display = "flex";
-}
-
-function closeSignup() {
-  document.getElementById("signupPopup").style.display = "none";
-}
-
-async function forgotPassword() {
-  let email = document.getElementById("loginId").value.trim();
-
-  if (!email) {
-    alert("Please enter your email first!");
-    return;
   }
 
-  try {
-    await window.jeetoResetPassword(email);
-    alert("Password reset link sent to your email! 😍");
-  } catch (error) {
-    alert("Error: " + error.message);
-  }
-}
-async function registerUser() {
-
-  let name = document.getElementById("signupName").value.trim();
-  let email = document.getElementById("signupEmail").value.trim();
-  let phone = document.getElementById("signupPhone").value.trim();
-  let password = document.getElementById("signupPassword").value;
-  let confirm = document.getElementById("confirmPassword").value;
-
-  if (!name || !email || !phone || !password || !confirm) {
-    alert("Please fill all fields!");
-    return;
+  function closeProfile() {
+    document.getElementById("profilePopup").style.display = "none";
   }
 
-// EMAIL VALIDATION
+  async function editProfile() {
+    const user = window.jeetoAuth.currentUser;
+    if (!user) return;
 
-let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const newName = prompt("Enter your new name:", user.displayName || "");
+    if (!newName || !newName.trim()) return;
 
-if (!emailPattern.test(email)) {
-  alert("Please enter a valid email address!");
-  return;
-}
-
-// PAKISTAN MOBILE VALIDATION
-
-let cleanPhone = phone.replace(/[\s-]/g, "");
-
-let phonePattern = /^(?:(?:\+92|0092)|0)?3\d{9}$/;
-
-if (!phonePattern.test(cleanPhone)) {
-  alert("Please enter a valid Pakistani mobile number!");
-  return;
-}
-  if (password.length < 8) {
-    alert("Password must be at least 8 characters!");
-    return;
+    try {
+      await window.jeetoUpdateName(newName.trim());
+      document.getElementById("profileName").innerText = newName.trim();
+      alert("Profile name updated successfully! 😍");
+    } catch (error) {
+      alert("Update Error: " + error.message);
+    }
   }
 
-  if (password !== confirm) {
-    alert("Passwords do not match!");
-    return;
+  function changeProfilePhoto() {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = "image/*";
+
+    input.onchange = async function () {
+      const file = input.files[0];
+      if (!file) return;
+
+      try {
+        const photoURL = await window.jeetoUploadPhoto(file);
+        document.getElementById("profilePhoto").src = photoURL;
+
+        const profileBtn = document.getElementById("profileBtn");
+        profileBtn.innerHTML =
+          `<img src="${photoURL}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+
+        alert("Profile photo updated successfully! 😍");
+      } catch (error) {
+        alert("Photo Upload Error: " + error.message);
+      }
+    };
+
+    input.click();
   }
 
-  try {
-
-  await window.jeetoCreateAccount(name, email, password, phone);
-
-  alert("JEETO Account Created Successfully! 😍");
-
-  closeSignup();
-
-} catch (error) {
-
-  alert("Registration Error: " + error.message);
-
-}
-}
-  async function loginUser() {
-  let email = document.getElementById("loginId").value.trim();
-  let password = document.getElementById("loginPassword").value;
-
-  if (!email || !password) {
-    alert("Please enter email and password!");
-    return;
-  }
-
-  try {
-    const user = await window.jeetoLogin(email, password);
-
-    if (!user.emailVerified) {
+  /* ---------- AUTH ACTIONS (UI visibility Firebase listener sambhalta hai) ---------- */
+  async function logoutUser() {
+    try {
       await window.jeetoSignOut();
-      alert("Please verify your email first!");
+      closeProfile();
+      closeMenu();
+      alert("You are logged out!");
+    } catch (error) {
+      alert("Logout Error: " + error.message);
+    }
+  }
+
+  async function googleLogin() {
+    try {
+      const user = await window.jeetoGoogleLogin();
+      await window.jeetoSaveGoogleUser(user);
+      closeLogin();
+      alert("Welcome to JEETO! 😍");
+    } catch (error) {
+      alert("Google Login Error: " + error.message);
+    }
+  }
+
+  async function loginUser() {
+    const email = document.getElementById("loginId").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    if (!email || !password) {
+      alert("Please enter email and password!");
       return;
     }
 
-    closeLogin();
-    alert("Welcome to JEETO! 😍");
+    try {
+      const user = await window.jeetoLogin(email, password);
 
-  } catch (error) {
-    alert("Login Error: " + error.message);
+      if (!user.emailVerified) {
+        await window.jeetoSignOut();
+        alert("Please verify your email first!");
+        return;
+      }
+
+      closeLogin();
+      alert("Welcome to JEETO! 😍");
+    } catch (error) {
+      alert("Login Error: " + error.message);
+    }
   }
+
+  async function registerUser() {
+    const name = document.getElementById("signupName").value.trim();
+    const email = document.getElementById("signupEmail").value.trim();
+    const phone = document.getElementById("signupPhone").value.trim();
+    const password = document.getElementById("signupPassword").value;
+    const confirm = document.getElementById("confirmPassword").value;
+
+    if (!name || !email || !phone || !password || !confirm) {
+      alert("Please fill all fields!");
+      return;
+    }
+
+    // Email validation
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+      alert("Please enter a valid email address!");
+      return;
+    }
+
+    // Pakistan mobile validation
+    const cleanPhone = phone.replace(/[\s-]/g, "");
+    const phonePattern = /^(?:(?:\+92|0092)|0)?3\d{9}$/;
+    if (!phonePattern.test(cleanPhone)) {
+      alert("Please enter a valid Pakistani mobile number!");
+      return;
+    }
+
+    if (password.length < 8) {
+      alert("Password must be at least 8 characters!");
+      return;
+    }
+
+    if (password !== confirm) {
+      alert("Passwords do not match!");
+      return;
+    }
+
+    try {
+      await window.jeetoCreateAccount(name, email, password, phone);
+      alert("JEETO Account Created Successfully! 😍");
+      closeSignup();
+    } catch (error) {
+      alert("Registration Error: " + error.message);
+    }
   }
-function hideDownloadInApp() {
 
-  const isInstalledApp =
-    window.matchMedia('(display-mode: standalone)').matches ||
-    window.navigator.standalone === true ||
-    document.referrer.startsWith("android-app://");
+  async function forgotPassword() {
+    const email = document.getElementById("loginId").value.trim();
 
-  if (isInstalledApp) {
-    const downloadBtn = document.getElementById("downloadButton");
-    const guide = document.getElementById("installGuide");
+    if (!email) {
+      alert("Please enter your email first!");
+      return;
+    }
 
-    if (downloadBtn) downloadBtn.style.display = "none";
-    if (guide) guide.style.display = "none";
+    try {
+      await window.jeetoResetPassword(email);
+      alert("Password reset link sent to your email! 😍");
+    } catch (error) {
+      alert("Error: " + error.message);
+    }
   }
-}
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", hideDownloadInApp);
-} else {
-  hideDownloadInApp();
-}
+  /* ---------- APP INSTALL HELPER ---------- */
+  function hideDownloadInApp() {
+    const isInstalledApp =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true ||
+      document.referrer.startsWith("android-app://");
+
+    if (isInstalledApp) {
+      const downloadBtn = document.getElementById("downloadButton");
+      const guide = document.getElementById("installGuide");
+      if (downloadBtn) downloadBtn.style.display = "none";
+      if (guide) guide.style.display = "none";
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", hideDownloadInApp);
+  } else {
+    hideDownloadInApp();
+  }
 </script>
-<!-- LOGIN POPUP -->
 
-<div class="popup" id="loginPopup">
-
-  <div class="popup-content">
-
-    <h2>JEETO LOGIN</h2>
-
-    <input type="text"
-    id="loginId"
-    placeholder="Email or Mobile Number">
-
-    <input type="password"
-    id="loginPassword"
-    placeholder="Password">
-      
-
-    <button class="close-popup" onclick="loginUser()">
-      LOGIN
-    </button>
-    <button class="close-popup" onclick="googleLogin()">
-  CONTINUE WITH GOOGLE
-    </button>
-<button class="close-popup" onclick="openSignup()">
-  CREATE NEW ACCOUNT
-</button>
-    <button class="close-popup" onclick="forgotPassword()">
-  FORGOT PASSWORD?
-    </button>
-
-  </div>
-
-</div>
-   <div class="popup" id="signupPopup">
-
-  <div class="popup-content">
-
-    <h2>CREATE ACCOUNT</h2>
-
-    <input type="text" id="signupName"
-    placeholder="Full Name">
-
-    <input type="email" id="signupEmail"
-    placeholder="Email Address">
-
-    <input type="tel" id="signupPhone"
-    placeholder="Mobile Number">
-
-    <input type="password" id="signupPassword"
-    placeholder="Create Password">
-
-    <input type="password" id="confirmPassword"
-    placeholder="Confirm Password">
-
-    <button class="close-popup" onclick="registerUser()">
-  CREATE ACCOUNT
-</button>
-
-    <button class="close-popup" onclick="closeSignup()">
-      CLOSE
-    </button>
-
-  </div>
-</div>
-
+<!-- FIREBASE (module) -->
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import {
+    getDatabase, ref, set, get
+  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    updateProfile,
+    sendEmailVerification,
+    sendPasswordResetEmail,
+    signOut,
+    signInWithEmailAndPassword,
+    signInWithPopup,
+    GoogleAuthProvider,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-import {
-  getDatabase,
-  ref,
-  set,
-  get
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
-
-import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  updateProfile,
-  sendEmailVerification,
-  sendPasswordResetEmail,
-  signOut,
-  signInWithEmailAndPassword,
-  signInWithPopup,
-  GoogleAuthProvider,
-  onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
-
-const firebaseConfig = {
-  apiKey: "AIzaSyB2opQ-xPsvpJuKjvHIdPln5ambYDN3F4c",
-  authDomain: "jeeto-3a08f.firebaseapp.com",
-  projectId: "jeeto-3a08f",
-  databaseURL: "https://jeeto-3a08f-default-rtdb.firebaseio.com",
-  storageBucket: "jeeto-3a08f.firebasestorage.app",
-  messagingSenderId: "759297573456",
-  appId: "1:759297573456:web:ebd20dd0ba97fcebc64755"
-};
-
-const app = initializeApp(firebaseConfig);
-const database = getDatabase(app);
-const auth = getAuth(app);
-const googleProvider = new GoogleAuthProvider();
-
-window.jeetoAuth = auth;
-window.jeetoDatabase = database;
-
-window.JEETO_ADMIN_UID = "PVQIV3JEKTWeWlwxgv8krCY793y1";
-
-window.jeetoIsAdmin = function() {
-  return auth.currentUser?.uid === window.JEETO_ADMIN_UID;
-};
-
-
-// LOGIN HISTORY SAVE FUNCTION
-
-async function saveLoginRecord(user, provider) {
-  try {
-    const loginRecord = {
-      uid: user.uid,
-      name: user.displayName || "",
-      email: user.email || "",
-      provider: provider,
-      loginAt: new Date().toISOString(),
-      device: navigator.userAgent
-    };
-
-    const loginRef = ref(
-      database,
-      "loginHistory/" + user.uid + "/" + Date.now()
-    );
-
-    await set(loginRef, loginRecord);
-
-  } catch (error) {
-    console.error("Login history error:", error);
-  }
-}
-
-
-// GOOGLE LOGIN
-
-window.jeetoGoogleLogin = async function() {
-  const result = await signInWithPopup(auth, googleProvider);
-
-  await saveLoginRecord(result.user, "Google");
-
-  return result.user;
-};
-
-
-// GOOGLE USER DATABASE SAVE
-
-window.jeetoSaveGoogleUser = async function(user) {
-  const userRef = ref(database, "users/" + user.uid);
-  const snapshot = await get(userRef);
-
-  const oldData = snapshot.exists() ? snapshot.val() : {};
-
-  await set(userRef, {
-    ...oldData,
-    uid: user.uid,
-    name: user.displayName || "JEETO User",
-    email: user.email || "",
-    createdAt: oldData.createdAt || new Date().toISOString(),
-    provider: "Google"
-  });
-};
-
-
-// GET USER DATA
-
-window.jeetoGetUserData = async function(uid) {
-  const snapshot = await get(ref(database, "users/" + uid));
-
-  return snapshot.exists() ? snapshot.val() : null;
-};
-
-
-// LOGOUT
-
-window.jeetoSignOut = async function() {
-  await signOut(auth);
-};
-
-
-// UPDATE NAME + NAME HISTORY
-
-window.jeetoUpdateName = async function(name) {
-  const user = auth.currentUser;
-
-  if (!user) {
-    throw new Error("Please login first!");
-  }
-
-  const userRef = ref(database, "users/" + user.uid);
-  const snapshot = await get(userRef);
-
-  const oldData = snapshot.exists() ? snapshot.val() : {};
-  const oldName = oldData.name || user.displayName || "";
-
-  if (oldName === name) {
-    throw new Error("New name is same as old name!");
-  }
-
-  const history = oldData.nameHistory || {};
-  const historyId = Date.now().toString();
-
-  history[historyId] = {
-    oldName: oldName,
-    newName: name,
-    changedAt: new Date().toISOString()
+  const firebaseConfig = {
+    apiKey: "AIzaSyB2opQ-xPsvpJuKjvHIdPln5ambYDN3F4c",
+    authDomain: "jeeto-3a08f.firebaseapp.com",
+    projectId: "jeeto-3a08f",
+    databaseURL: "https://jeeto-3a08f-default-rtdb.firebaseio.com",
+    storageBucket: "jeeto-3a08f.firebasestorage.app",
+    messagingSenderId: "759297573456",
+    appId: "1:759297573456:web:ebd20dd0ba97fcebc64755"
   };
 
-  await updateProfile(user, {
-    displayName: name
-  });
+  const app = initializeApp(firebaseConfig);
+  const database = getDatabase(app);
+  const auth = getAuth(app);
+  const googleProvider = new GoogleAuthProvider();
 
-  await set(userRef, {
-    ...oldData,
-    uid: user.uid,
-    name: name,
-    email: user.email || "",
-    nameHistory: history
-  });
+  window.jeetoAuth = auth;
+  window.jeetoDatabase = database;
+  window.JEETO_ADMIN_UID = "PVQIV3JEKTWeWlwxgv8krCY793y1";
 
-  return user;
-};
+  window.jeetoIsAdmin = function () {
+    return auth.currentUser?.uid === window.JEETO_ADMIN_UID;
+  };
 
-
-// PROFILE PHOTO UPLOAD
-
-window.jeetoUploadPhoto = async function(file) {
-  const user = auth.currentUser;
-
-  if (!user) {
-    throw new Error("Please login first!");
+  /* ---------- LOGIN HISTORY ---------- */
+  async function saveLoginRecord(user, provider) {
+    try {
+      const loginRecord = {
+        uid: user.uid,
+        name: user.displayName || "",
+        email: user.email || "",
+        provider: provider,
+        loginAt: new Date().toISOString(),
+        device: navigator.userAgent
+      };
+      await set(ref(database, "loginHistory/" + user.uid + "/" + Date.now()), loginRecord);
+    } catch (error) {
+      console.error("Login history error:", error);
+    }
   }
 
-  const formData = new FormData();
-  formData.append("file", file);
-  formData.append("upload_preset", "Jeeto_profile");
+  /* ---------- GOOGLE ---------- */
+  window.jeetoGoogleLogin = async function () {
+    const result = await signInWithPopup(auth, googleProvider);
+    await saveLoginRecord(result.user, "Google");
+    return result.user;
+  };
 
-  const response = await fetch(
-    "https://api.cloudinary.com/v1_1/ycw4qdac/image/upload",
-    {
+  window.jeetoSaveGoogleUser = async function (user) {
+    const userRef = ref(database, "users/" + user.uid);
+    const snapshot = await get(userRef);
+    const oldData = snapshot.exists() ? snapshot.val() : {};
+
+    await set(userRef, {
+      ...oldData,
+      uid: user.uid,
+      name: user.displayName || "JEETO User",
+      email: user.email || "",
+      createdAt: oldData.createdAt || new Date().toISOString(),
+      provider: "Google"
+    });
+  };
+
+  /* ---------- USER DATA ---------- */
+  window.jeetoGetUserData = async function (uid) {
+    const snapshot = await get(ref(database, "users/" + uid));
+    return snapshot.exists() ? snapshot.val() : null;
+  };
+
+  window.jeetoSignOut = async function () {
+    await signOut(auth);
+  };
+
+  window.jeetoUpdateName = async function (name) {
+    const user = auth.currentUser;
+    if (!user) throw new Error("Please login first!");
+
+    const userRef = ref(database, "users/" + user.uid);
+    const snapshot = await get(userRef);
+    const oldData = snapshot.exists() ? snapshot.val() : {};
+    const oldName = oldData.name || user.displayName || "";
+
+    if (oldName === name) throw new Error("New name is same as old name!");
+
+    const history = oldData.nameHistory || {};
+    history[Date.now().toString()] = {
+      oldName: oldName,
+      newName: name,
+      changedAt: new Date().toISOString()
+    };
+
+    await updateProfile(user, { displayName: name });
+
+    await set(userRef, {
+      ...oldData,
+      uid: user.uid,
+      name: name,
+      email: user.email || "",
+      nameHistory: history
+    });
+
+    return user;
+  };
+
+  window.jeetoUploadPhoto = async function (file) {
+    const user = auth.currentUser;
+    if (!user) throw new Error("Please login first!");
+
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("upload_preset", "Jeeto_profile");
+
+    const response = await fetch("https://api.cloudinary.com/v1_1/ycw4qdac/image/upload", {
       method: "POST",
       body: formData
+    });
+
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error?.message || "Photo upload failed");
+
+    await updateProfile(user, { photoURL: data.secure_url });
+    return data.secure_url;
+  };
+
+  /* ---------- EMAIL AUTH ---------- */
+  window.jeetoResetPassword = async function (email) {
+    await sendPasswordResetEmail(auth, email);
+  };
+
+  window.jeetoLogin = async function (email, password) {
+    const result = await signInWithEmailAndPassword(auth, email, password);
+    await saveLoginRecord(result.user, "Email/Password");
+    return result.user;
+  };
+
+  window.jeetoCreateAccount = async function (name, email, password, phone) {
+    const result = await createUserWithEmailAndPassword(auth, email, password);
+    const user = result.user;
+    const registeredAt = new Date().toISOString();
+
+    await updateProfile(user, { displayName: name });
+
+    await set(ref(database, "users/" + user.uid), {
+      uid: user.uid,
+      name: name,
+      email: email,
+      phone: phone,
+      createdAt: registeredAt,
+      provider: "Email/Password"
+    });
+
+    await set(ref(database, "registrationHistory/" + user.uid), {
+      uid: user.uid,
+      name: name,
+      email: email,
+      phone: phone,
+      provider: "Email/Password",
+      registeredAt: registeredAt
+    });
+
+    await sendEmailVerification(user);
+    await signOut(auth);
+
+    return user;
+  };
+
+  /* ---------- ADMIN ---------- */
+  function addAdminText(parent, label, value) {
+    const line = document.createElement("p");
+    line.textContent = label + ": " + (value || "Not available");
+    parent.appendChild(line);
+  }
+
+  window.jeetoLoadRegistrationHistory = async function (snapshot = null) {
+    if (!window.jeetoIsAdmin?.()) throw new Error("Admin access denied!");
+
+    const container = document.getElementById("adminRegistrationHistory");
+    if (!container) throw new Error("Registration History HTML element not found!");
+
+    if (!snapshot) {
+      snapshot = await get(ref(database, "registrationHistory"));
     }
-  );
 
-  const data = await response.json();
+    container.replaceChildren();
 
-  if (!response.ok) {
-    throw new Error(data.error?.message || "Photo upload failed");
-  }
+    if (!snapshot.exists()) {
+      container.textContent = "No registration history found.";
+      return;
+    }
 
-  await updateProfile(user, {
-    photoURL: data.secure_url
-  });
+    const records = Object.values(snapshot.val());
+    records.sort((a, b) => (b.registeredAt || "").localeCompare(a.registeredAt || ""));
 
-  return data.secure_url;
-};
+    records.forEach((record, index) => {
+      const card = document.createElement("div");
+      card.style.cssText =
+        "padding:12px;margin:10px 0;border:1px solid #32e875;border-radius:10px;white-space:pre-wrap;";
 
+      card.textContent = [
+        `Registration #${index + 1}`,
+        `Name: ${record.name || ""}`,
+        `Email: ${record.email || ""}`,
+        `Mobile: ${record.phone || ""}`,
+        `UID: ${record.uid || ""}`,
+        `Provider: ${record.provider || ""}`,
+        `Registered: ${record.registeredAt || ""}`
+      ].join("\n");
 
-// PASSWORD RESET
+      container.appendChild(card);
+    });
+  };
 
-window.jeetoResetPassword = async function(email) {
-  await sendPasswordResetEmail(auth, email);
-};
+  window.jeetoLoadAdminData = async function () {
+    if (!window.jeetoIsAdmin()) throw new Error("Admin access denied!");
 
+    const usersBox = document.getElementById("adminUsersList");
+    const historyBox = document.getElementById("adminLoginHistory");
+    const registrationBox = document.getElementById("adminRegistrationHistory");
 
-// EMAIL LOGIN
+    if (!usersBox || !historyBox || !registrationBox) {
+      throw new Error("Admin panel HTML elements not found!");
+    }
 
-window.jeetoLogin = async function(email, password) {
-  const result = await signInWithEmailAndPassword(
-    auth,
-    email,
-    password
-  );
+    usersBox.textContent = "Loading users...";
+    historyBox.textContent = "Loading login history...";
+    registrationBox.textContent = "Loading registration history...";
 
-  await saveLoginRecord(result.user, "Email/Password");
-
-  return result.user;
-};
-
-
-// CREATE ACCOUNT
-
-window.jeetoCreateAccount = async function(name, email, password, phone) {
-  const result = await createUserWithEmailAndPassword(
-    auth,
-    email,
-    password
-  );
-
-  const user = result.user;
-  const registeredAt = new Date().toISOString();
-
-  await updateProfile(user, {
-    displayName: name
-  });
-
-  await set(ref(database, "users/" + user.uid), {
-    uid: user.uid,
-    name: name,
-    email: email,
-    phone: phone,
-    createdAt: registeredAt,
-    provider: "Email/Password"
-  });
-
-  await set(ref(database, "registrationHistory/" + user.uid), {
-    uid: user.uid,
-    name: name,
-    email: email,
-    phone: phone,
-    provider: "Email/Password",
-    registeredAt: registeredAt
-  });
-
-  await sendEmailVerification(user);
-  await signOut(auth);
-
-  return user;
-};
-
-// ADMIN PANEL - SAFE TEXT DISPLAY
-
-function addAdminText(parent, label, value) {
-  const line = document.createElement("p");
-  line.textContent = label + ": " + (value || "Not available");
-  parent.appendChild(line);
-}
-
-
-// LOAD ALL USERS AND LOGIN HISTORY
-
-  
-window.jeetoLoadRegistrationHistory = async function(snapshot = null) {
-  if (!window.jeetoIsAdmin?.()) {
-    throw new Error("Admin access denied!");
-  }
-
-  const container = document.getElementById("adminRegistrationHistory");
-
-  if (!container) {
-    throw new Error("Registration History HTML element not found!");
-  }
-
-  if (!snapshot) {
-    snapshot = await get(ref(database, "registrationHistory"));
-  }
-
-  container.replaceChildren();
-
-  if (!snapshot.exists()) {
-    container.textContent = "No registration history found.";
-    return;
-  }
-
-  const records = Object.values(snapshot.val());
-
-  records.sort((a, b) =>
-    (b.registeredAt || "").localeCompare(a.registeredAt || "")
-  );
-
-  records.forEach((record, index) => {
-    const card = document.createElement("div");
-
-    card.style.padding = "12px";
-    card.style.margin = "10px 0";
-    card.style.border = "1px solid #32e875";
-    card.style.borderRadius = "10px";
-
-    const details = [
-      `Registration #${index + 1}`,
-      `Name: ${record.name || ""}`,
-      `Email: ${record.email || ""}`,
-      `Mobile: ${record.phone || ""}`,
-      `UID: ${record.uid || ""}`,
-      `Provider: ${record.provider || ""}`,
-      `Registered: ${record.registeredAt || ""}`
-    ];
-
-    card.textContent = details.join("\n");
-    card.style.whiteSpace = "pre-wrap";
-
-    container.appendChild(card);
-  });
-};
-
-
-// ADMIN PANEL DATA LOADING
-
-window.jeetoLoadAdminData = async function() {
-
-  if (!window.jeetoIsAdmin()) {
-    throw new Error("Admin access denied!");
-  }
-
-  const usersBox = document.getElementById("adminUsersList");
-  const historyBox = document.getElementById("adminLoginHistory");
-  const registrationBox = document.getElementById("adminRegistrationHistory");
-
-  if (!usersBox || !historyBox || !registrationBox) {
-    throw new Error("Admin panel HTML elements not found!");
-  }
-
-  usersBox.textContent = "Loading users...";
-  historyBox.textContent = "Loading login history...";
-  registrationBox.textContent = "Loading registration history...";
-
-  try {
-    const [usersSnapshot, historySnapshot, registrationSnapshot] =
-      await Promise.all([
+    try {
+      const [usersSnapshot, historySnapshot, registrationSnapshot] = await Promise.all([
         get(ref(database, "users")),
         get(ref(database, "loginHistory")),
         get(ref(database, "registrationHistory"))
       ]);
 
-    usersBox.replaceChildren();
-    historyBox.replaceChildren();
+      usersBox.replaceChildren();
+      historyBox.replaceChildren();
 
-    // REGISTERED USERS
+      // Registered users
+      if (usersSnapshot.exists()) {
+        Object.values(usersSnapshot.val()).forEach(user => {
+          const card = document.createElement("div");
+          card.style.cssText =
+            "padding:12px;margin:10px 0;border:1px solid #32e875;border-radius:10px;";
 
-    if (usersSnapshot.exists()) {
-      const users = usersSnapshot.val();
+          addAdminText(card, "Name", user.name);
+          addAdminText(card, "Email", user.email);
+          addAdminText(card, "Mobile", user.phone);
+          addAdminText(card, "UID", user.uid);
+          addAdminText(card, "Created", user.createdAt);
+          addAdminText(card, "Provider", user.provider);
 
-      Object.values(users).forEach(user => {
-        const card = document.createElement("div");
+          const title = document.createElement("h4");
+          title.textContent = "NAME CHANGE HISTORY";
+          card.appendChild(title);
 
-        card.style.padding = "12px";
-        card.style.margin = "10px 0";
-        card.style.border = "1px solid #32e875";
-        card.style.borderRadius = "10px";
+          if (user.nameHistory) {
+            Object.values(user.nameHistory).forEach(item => {
+              addAdminText(card, "Old Name", item.oldName);
+              addAdminText(card, "New Name", item.newName);
+              addAdminText(card, "Changed At", item.changedAt);
+            });
+          } else {
+            addAdminText(card, "Name History", "No changes");
+          }
 
-        addAdminText(card, "Name", user.name);
-        addAdminText(card, "Email", user.email);
-        addAdminText(card, "Mobile", user.phone);
-        addAdminText(card, "UID", user.uid);
-        addAdminText(card, "Created", user.createdAt);
-        addAdminText(card, "Provider", user.provider);
-
-        const title = document.createElement("h4");
-        title.textContent = "NAME CHANGE HISTORY";
-        card.appendChild(title);
-
-        if (user.nameHistory) {
-          Object.values(user.nameHistory).forEach(item => {
-            addAdminText(card, "Old Name", item.oldName);
-            addAdminText(card, "New Name", item.newName);
-            addAdminText(card, "Changed At", item.changedAt);
-          });
-        } else {
-          addAdminText(card, "Name History", "No changes");
-        }
-
-        usersBox.appendChild(card);
-      });
-
-    } else {
-      usersBox.textContent = "No registered users found.";
-    }
-
-
-    // LOGIN HISTORY
-
-    if (historySnapshot.exists()) {
-      const allHistory = historySnapshot.val();
-      const records = [];
-
-      Object.values(allHistory).forEach(userRecords => {
-        Object.values(userRecords).forEach(record => {
-          records.push(record);
+          usersBox.appendChild(card);
         });
-      });
+      } else {
+        usersBox.textContent = "No registered users found.";
+      }
 
-      records.sort((a, b) =>
-        (b.loginAt || "").localeCompare(a.loginAt || "")
-      );
+      // Login history
+      if (historySnapshot.exists()) {
+        const records = [];
+        Object.values(historySnapshot.val()).forEach(userRecords => {
+          Object.values(userRecords).forEach(record => records.push(record));
+        });
 
-      records.forEach(record => {
-        const card = document.createElement("div");
+        records.sort((a, b) => (b.loginAt || "").localeCompare(a.loginAt || ""));
 
-        card.style.padding = "12px";
-        card.style.margin = "10px 0";
-        card.style.border = "1px solid #32e875";
-        card.style.borderRadius = "10px";
+        records.forEach(record => {
+          const card = document.createElement("div");
+          card.style.cssText =
+            "padding:12px;margin:10px 0;border:1px solid #32e875;border-radius:10px;";
 
-        addAdminText(card, "Name", record.name);
-        addAdminText(card, "Email", record.email);
-        addAdminText(card, "UID", record.uid);
-        addAdminText(card, "Login Time", record.loginAt);
-        addAdminText(card, "Provider", record.provider);
-        addAdminText(card, "Device", record.device);
+          addAdminText(card, "Name", record.name);
+          addAdminText(card, "Email", record.email);
+          addAdminText(card, "UID", record.uid);
+          addAdminText(card, "Login Time", record.loginAt);
+          addAdminText(card, "Provider", record.provider);
+          addAdminText(card, "Device", record.device);
 
-        historyBox.appendChild(card);
-      });
+          historyBox.appendChild(card);
+        });
+      } else {
+        historyBox.textContent = "No login history found.";
+      }
 
-    } else {
-      historyBox.textContent = "No login history found.";
+      // Registration history
+      await window.jeetoLoadRegistrationHistory(registrationSnapshot);
+
+    } catch (error) {
+      usersBox.textContent = "Error loading users: " + error.message;
+      historyBox.textContent = "Error loading login history.";
+      registrationBox.textContent = "Error loading registration history: " + error.message;
+      throw error;
     }
+  };
 
-
-    // REGISTRATION HISTORY
-
-    await window.jeetoLoadRegistrationHistory(registrationSnapshot);
-
-  } catch (error) {
-    usersBox.textContent = "Error loading users: " + error.message;
-    historyBox.textContent = "Error loading login history.";
-    registrationBox.textContent =
-      "Error loading registration history: " + error.message;
-
-    throw error;
-  }
-};
-
-window.jeetoMigrateRegistrationHistory = async function() {
-  if (!window.jeetoIsAdmin?.()) {
-    alert("Access Denied!");
-    return;
-  }
-
-  const container = document.getElementById("adminRegistrationHistory");
-
-  if (!container) {
-    alert("Registration History section not found!");
-    return;
-  }
-
-  container.textContent = "Migrating old registration records...";
-
-  try {
-    const usersSnapshot = await get(ref(database, "users"));
-
-    if (!usersSnapshot.exists()) {
-      container.textContent = "No users found.";
+  window.jeetoMigrateRegistrationHistory = async function () {
+    if (!window.jeetoIsAdmin?.()) {
+      alert("Access Denied!");
       return;
     }
 
-    const users = usersSnapshot.val();
-    let added = 0;
-    let skipped = 0;
+    const container = document.getElementById("adminRegistrationHistory");
+    if (!container) {
+      alert("Registration History section not found!");
+      return;
+    }
 
-    for (const [uid, user] of Object.entries(users)) {
-      const historyRef = ref(database, "registrationHistory/" + uid);
-      const existing = await get(historyRef);
+    container.textContent = "Migrating old registration records...";
 
-      if (existing.exists()) {
-        skipped++;
-        continue;
+    try {
+      const usersSnapshot = await get(ref(database, "users"));
+
+      if (!usersSnapshot.exists()) {
+        container.textContent = "No users found.";
+        return;
       }
 
-      await set(historyRef, {
-        uid: uid,
-        name: user.name || "",
-        email: user.email || "",
-        phone: user.phone || "",
-        provider: user.provider || "Unknown",
-        registeredAt: user.createdAt || "Original date unavailable",
-        migratedAt: new Date().toISOString(),
-        migratedRecord: true
-      });
+      let added = 0;
+      let skipped = 0;
 
-      added++;
+      for (const [uid, user] of Object.entries(usersSnapshot.val())) {
+        const historyRef = ref(database, "registrationHistory/" + uid);
+        const existing = await get(historyRef);
+
+        if (existing.exists()) {
+          skipped++;
+          continue;
+        }
+
+        await set(historyRef, {
+          uid: uid,
+          name: user.name || "",
+          email: user.email || "",
+          phone: user.phone || "",
+          provider: user.provider || "Unknown",
+          registeredAt: user.createdAt || "Original date unavailable",
+          migratedAt: new Date().toISOString(),
+          migratedRecord: true
+        });
+
+        added++;
+      }
+
+      alert("Migration complete!\nAdded: " + added + "\nAlready existed: " + skipped);
+      await window.jeetoLoadAdminData();
+
+    } catch (error) {
+      container.textContent = "Migration Error: " + error.message;
+      alert("Migration failed: " + error.message);
     }
+  };
 
-    alert(
-      "Migration complete!\nAdded: " + added +
-      "\nAlready existed: " + skipped
-    );
+  // Admin panel auto-load when opened
+  const adminPopup = document.getElementById("adminPopup");
 
-    await window.jeetoLoadAdminData();
+  if (adminPopup) {
+    const adminObserver = new MutationObserver(() => {
+      if (window.jeetoIsAdmin() && getComputedStyle(adminPopup).display !== "none") {
+        window.jeetoLoadAdminData().catch(error => {
+          console.error("Admin panel error:", error);
+        });
+      }
+    });
 
-  } catch (error) {
-    container.textContent = "Migration Error: " + error.message;
-    alert("Migration failed: " + error.message);
+    adminObserver.observe(adminPopup, {
+      attributes: true,
+      attributeFilter: ["style", "class"]
+    });
   }
-};
 
+  /* ---------- AUTH STATE (single source of truth for UI) ---------- */
+  onAuthStateChanged(auth, (user) => {
+    const root = document.documentElement;
+    const profileBtn = document.getElementById("profileBtn");
 
-// AUTOMATIC ADMIN PANEL DATA LOADING
+    root.classList.remove("auth-in", "auth-out", "auth-unknown");
+    root.classList.add(user ? "auth-in" : "auth-out");
 
-const adminPopup = document.getElementById("adminPopup");
+    try {
+      localStorage.setItem("jeeto-auth", user ? "in" : "out");
+    } catch (e) {}
 
-if (adminPopup) {
-  const adminObserver = new MutationObserver(() => {
-    if (
-      window.jeetoIsAdmin() &&
-      getComputedStyle(adminPopup).display !== "none"
-    ) {
-      window.jeetoLoadAdminData().catch(error => {
-        console.error("Admin panel error:", error);
-      });
+    if (profileBtn) {
+      if (user) {
+        const photo = user.photoURL ||
+          "https://ui-avatars.com/api/?name=" +
+          encodeURIComponent(user.displayName || "User") +
+          "&background=14251a&color=32e875";
+
+        profileBtn.innerHTML =
+          `<img src="${photo}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+        profileBtn.onclick = window.openProfile;
+      } else {
+        profileBtn.innerHTML = "";
+      }
     }
   });
 
-  adminObserver.observe(adminPopup, {
-    attributes: true,
-    attributeFilter: ["style", "class"]
-  });
-}
-
-
-// RESTORE LOGIN STATE
-onAuthStateChanged(auth, (user) => {
-  const profileBtn = document.getElementById("profileBtn");
-  const authButtons = document.getElementById("authButtons");
-
-  if (user) {
-    if (authButtons) authButtons.style.display = "none";
-
-    if (profileBtn) {
-      const photo = user.photoURL ||
-        "https://ui-avatars.com/api/?name=" +
-        encodeURIComponent(user.displayName || "User") +
-        "&background=14251a&color=32e875";
-
-      profileBtn.innerHTML =
-        `<img src="${photo}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
-      profileBtn.onclick = window.openProfile;
-      profileBtn.style.display = "block";
-    }
-  } else {
-    if (authButtons) authButtons.style.display = "block";
-
-    if (profileBtn) {
-      profileBtn.innerHTML = "";
-      profileBtn.style.display = "none";
-    }
-  }
-
-  try { localStorage.setItem("jeeto-auth", user ? "in" : "out"); } catch (e) {}
-  console.log("AUTH STATE:", user ? user.uid : "LOGGED OUT");
-});
+  window.openProfile = openProfile;
 </script>
 
+<!-- SERVICE WORKER REGISTRATION -->
 <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .then(() => console.log("JEETO App Ready"))
-      .catch(error => console.log("Service Worker Error:", error));
-  });
-}
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./service-worker.js")
+        .then(() => console.log("JEETO App Ready"))
+        .catch(error => console.log("Service Worker Error:", error));
+    });
+  }
 </script>
-<div id="installGuide" style="display:none; position:fixed; inset:0; background:#000c; z-index:99999; align-items:center; justify-content:center; padding:20px;">
-  <div style="background:#14251a; border:1px solid #32e875; border-radius:16px; padding:25px; width:100%; max-width:350px; color:white;">
-
-    <h2 style="color:#32e875; text-align:center;">INSTALL JEETO</h2>
-
-    <p style="margin:15px 0;">1. Download APK file.</p>
-    <p style="margin:15px 0;">2. Open downloaded JEETO.apk.</p>
-    <p style="margin:15px 0;">3. Allow installation from this source if asked.</p>
-    <p style="margin:15px 0;">4. Press Install and then Open.</p>
-
-    <a href="./JEETO.apk" download
-       style="display:block; text-align:center; background:#32e875; color:#080d09; padding:14px; border-radius:8px; font-weight:bold; text-decoration:none; margin-top:15px;">
-       ⬇ DOWNLOAD JEETO APK
-    </a>
-
-    <button onclick="document.getElementById('installGuide').style.display='none'"
-      style="width:100%; background:transparent; color:white; border:1px solid #32e875; padding:13px; border-radius:8px; margin-top:12px;">
-      CLOSE
-    </button>
-
-  </div>
-</div>
 
 </body>
 </html>
-
