@@ -1500,16 +1500,13 @@ if (adminPopup) {
 
 // RESTORE LOGIN STATE
 onAuthStateChanged(auth, (user) => {
-  const root = document.documentElement;
   const profileBtn = document.getElementById("profileBtn");
+  const authButtons = document.getElementById("authButtons");
 
-  root.classList.remove("auth-in", "auth-out", "auth-unknown");
-  root.classList.add(user ? "auth-in" : "auth-out");
+  if (user) {
+    if (authButtons) authButtons.style.display = "none";
 
-  try { localStorage.setItem("jeeto-auth", user ? "in" : "out"); } catch (e) {}
-
-  if (profileBtn) {
-    if (user) {
+    if (profileBtn) {
       const photo = user.photoURL ||
         "https://ui-avatars.com/api/?name=" +
         encodeURIComponent(user.displayName || "User") +
@@ -1517,15 +1514,21 @@ onAuthStateChanged(auth, (user) => {
 
       profileBtn.innerHTML =
         `<img src="${photo}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
-    } else {
+      profileBtn.onclick = window.openProfile;
+      profileBtn.style.display = "block";
+    }
+  } else {
+    if (authButtons) authButtons.style.display = "block";
+
+    if (profileBtn) {
       profileBtn.innerHTML = "";
+      profileBtn.style.display = "none";
     }
   }
 
+  try { localStorage.setItem("jeeto-auth", user ? "in" : "out"); } catch (e) {}
   console.log("AUTH STATE:", user ? user.uid : "LOGGED OUT");
 });
-
-console.log("JEETO Firebase Connected!");
 </script>
 
 <script>
