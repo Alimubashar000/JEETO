@@ -9,24 +9,25 @@
 <title>JEETO - Lucky Draw</title>
 <link rel="manifest" href="manifest.json">
 <script>
-  document.documentElement.classList.add("jeeto-loading");
+  (function () {
+    var last = null;
+    try { last = localStorage.getItem("jeeto-auth"); } catch (e) {}
+    var cls = last === "in" ? "auth-in" : last === "out" ? "auth-out" : "auth-unknown";
+    document.documentElement.classList.add(cls);
+  })();
 </script>
   <style>
-#authButtons {
+#authButtons,
+#profileBtn {
   display: none;
 }
 
-#profileBtn {
-  visibility: hidden;
+html.auth-out #authButtons {
+  display: block;
 }
 
-body.auth-ready #profileBtn {
-  visibility: visible;
-}
-
-html.jeeto-loading #authButtons,
-html.jeeto-loading #profileBtn {
-  visibility: hidden !important;
+html.auth-in #profileBtn {
+  display: block;
 }
 * {
   margin: 0;
