@@ -896,17 +896,7 @@
   let confirmation = null;
   let recaptcha = null;
 
-  function getRecaptcha() {
-    if (!recaptcha) {
-      recaptcha = new RecaptchaVerifier(auth, "recaptchaContainer", { size: "invisible" });
-    }
-    return recaptcha;
-  }
-
-  function resetRecaptcha() {
-    try { recaptcha?.clear(); } catch (e) {}
-    recaptcha = null;
-  }
+  
 
   function openPhonePopup(title) {
     $("phoneTitle").innerText = title;
