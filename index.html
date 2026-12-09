@@ -896,7 +896,20 @@
   let confirmation = null;
   let recaptcha = null;
 
-  
+    function getRecaptcha() {
+    if (!recaptcha) {
+      const container = $("recaptchaContainer");
+      container.innerHTML = "";
+      recaptcha = new RecaptchaVerifier(auth, container, { size: "invisible" });
+    }
+    return recaptcha;
+  }
+
+  function resetRecaptcha() {
+    try { recaptcha?.clear(); } catch (e) {}
+    recaptcha = null;
+    $("recaptchaContainer").innerHTML = "";
+      }
 
   function openPhonePopup(title) {
     $("phoneTitle").innerText = title;
