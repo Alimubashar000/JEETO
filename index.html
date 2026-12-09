@@ -164,11 +164,30 @@
     width: 100%;
     max-width: 400px;
     text-align: center;
+    max-height: 90vh;
+    overflow-y: auto;
   }
 
   .popup-content h2 {
     color: #32e875;
     margin-bottom: 15px;
+  }
+
+  .popup-content input,
+  .popup-content select {
+    width: 100%;
+    padding: 14px;
+    margin: 8px 0;
+    background: #080d09;
+    color: white;
+    border: 1px solid #32e875;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+  }
+
+  .popup-content select option {
+    background: #080d09;
   }
 
   .close-popup {
@@ -182,6 +201,12 @@
     cursor: pointer;
   }
 
+  .btn-block {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+  }
+
   .login-btn {
     background: #32e875;
     color: #071009;
@@ -192,77 +217,11 @@
     cursor: pointer;
   }
 
-  /* LOGIN popup */
-  #loginPopup input {
-    width: 100%;
-    padding: 14px;
-    margin: 10px 0;
-    background: #080d09;
-    color: white;
-    border: 1px solid #32e875;
-    border-radius: 8px;
-    outline: none;
-    font-size: 15px;
-  }
-
-  #loginPopup button {
-    width: 100%;
-    margin-top: 12px;
-    cursor: pointer;
-  }
-
-  /* SIGNUP popup */
-  #signupPopup .popup-content {
-    background: linear-gradient(145deg, #14251a, #080d09);
-    border: 2px solid #32e875;
-    border-radius: 22px;
-    padding: 28px 22px;
-    box-shadow: 0 0 25px rgba(50, 232, 117, 0.25);
-  }
-
-  #signupPopup h2 {
-    color: #32e875;
-    font-size: 26px;
-    margin-bottom: 22px;
-    text-shadow: 0 0 12px rgba(50, 232, 117, 0.5);
-  }
-
-  #signupPopup input {
-    width: 100%;
-    padding: 15px;
-    margin: 9px 0;
-    background: #080d09;
-    color: white;
-    border: 1px solid #287b48;
-    border-radius: 10px;
-    font-size: 15px;
-    outline: none;
-  }
-
-  #signupPopup input:focus {
-    border-color: #32e875;
-    box-shadow: 0 0 10px rgba(50, 232, 117, 0.3);
-  }
-
-  #signupPopup input::placeholder { color: #999; }
-
-  #signupPopup button {
-    width: 100%;
-    padding: 14px;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: bold;
-  }
-
-  #signupPopup button:first-of-type {
-    background: linear-gradient(90deg, #32e875, #b5ff47);
-    color: #071009;
-  }
-
-  #signupPopup button:last-of-type {
-    background: #26362b;
-    color: white;
-    border: 1px solid #32e875;
+  .hint {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 6px;
   }
 </style>
 </head>
@@ -291,7 +250,7 @@
 
 <div id="authButtons" style="text-align:center; padding:20px;">
   <button class="login-btn" onclick="openLogin()">LOGIN</button>
-  <button class="login-btn" onclick="openSignup()" style="margin-left:10px;">REGISTER</button>
+  <button class="login-btn" onclick="openRegister()" style="margin-left:10px;">REGISTER</button>
 </div>
 
 <section class="prize">
@@ -355,27 +314,27 @@
     <h2>JEETO MENU</h2>
 
     <div id="guestMenuItems">
-      <button class="close-popup" onclick="openLanguage()">LANGUAGE</button>
-      <button class="close-popup" onclick="openHelp()">HELP & SUPPORT</button>
-      <button class="close-popup" onclick="showInfo('How JEETO Works')">HOW JEETO WORKS</button>
-      <button class="close-popup" onclick="showInfo('About JEETO')">ABOUT JEETO</button>
-      <button class="close-popup" onclick="showInfo('Terms & Conditions')">TERMS & CONDITIONS</button>
-      <button class="close-popup" onclick="showInfo('Privacy Policy')">PRIVACY POLICY</button>
-      <button class="close-popup" onclick="showInfo('Contact Us')">CONTACT US</button>
+      <button class="close-popup btn-block" onclick="openLanguage()">LANGUAGE</button>
+      <button class="close-popup btn-block" onclick="openHelp()">HELP & SUPPORT</button>
+      <button class="close-popup btn-block" onclick="showInfo('How JEETO Works')">HOW JEETO WORKS</button>
+      <button class="close-popup btn-block" onclick="showInfo('About JEETO')">ABOUT JEETO</button>
+      <button class="close-popup btn-block" onclick="showInfo('Terms & Conditions')">TERMS & CONDITIONS</button>
+      <button class="close-popup btn-block" onclick="showInfo('Privacy Policy')">PRIVACY POLICY</button>
+      <button class="close-popup btn-block" onclick="showInfo('Contact Us')">CONTACT US</button>
     </div>
 
     <div id="userMenuItems" style="display:none;">
-      <button class="close-popup" onclick="openProfile()">MY PROFILE</button>
-      <button class="close-popup" onclick="showInfo('My Entries')">MY ENTRIES</button>
-      <button class="close-popup" onclick="showInfo('Draw History')">DRAW HISTORY</button>
-      <button id="adminPanelBtn" class="close-popup" onclick="openAdminPanel()" style="display:none;">ADMIN PANEL</button>
-      <button class="close-popup" onclick="openLanguage()">LANGUAGE</button>
-      <button class="close-popup" onclick="openHelp()">HELP & SUPPORT</button>
-      <button class="close-popup" onclick="showInfo('Account Settings')">ACCOUNT SETTINGS</button>
-      <button class="close-popup" onclick="logoutUser()">LOG OUT</button>
+      <button class="close-popup btn-block" onclick="openProfile()">MY PROFILE</button>
+      <button class="close-popup btn-block" onclick="showInfo('My Entries')">MY ENTRIES</button>
+      <button class="close-popup btn-block" onclick="showInfo('Draw History')">DRAW HISTORY</button>
+      <button id="adminPanelBtn" class="close-popup btn-block" onclick="openAdminPanel()" style="display:none;">ADMIN PANEL</button>
+      <button class="close-popup btn-block" onclick="openLanguage()">LANGUAGE</button>
+      <button class="close-popup btn-block" onclick="openHelp()">HELP & SUPPORT</button>
+      <button class="close-popup btn-block" onclick="showInfo('Account Settings')">ACCOUNT SETTINGS</button>
+      <button class="close-popup btn-block" onclick="logoutUser()">LOG OUT</button>
     </div>
 
-    <button class="close-popup" onclick="closeMenu()">CLOSE</button>
+    <button class="close-popup btn-block" onclick="closeMenu()">CLOSE</button>
   </div>
 </div>
 
@@ -399,7 +358,7 @@
       IMPORT OLD REGISTRATION RECORDS
     </button>
 
-    <button class="close-popup" onclick="closeAdminPanel()">CLOSE ADMIN PANEL</button>
+    <button class="close-popup btn-block" onclick="closeAdminPanel()">CLOSE ADMIN PANEL</button>
   </div>
 </div>
 
@@ -409,14 +368,14 @@
     <h2>MY PROFILE</h2>
     <img id="profilePhoto" src=""
       style="width:100px;height:100px;border-radius:50%;border:2px solid #32e875;object-fit:cover;">
-    <button class="close-popup" onclick="changeProfilePhoto()">CHANGE PHOTO</button>
+    <button class="close-popup btn-block" onclick="changeProfilePhoto()">CHANGE PHOTO</button>
     <h3 id="profileName" style="margin:15px 0;"></h3>
     <p id="profileEmail" style="color:#aaa;"></p>
     <p id="profilePhone" style="color:#aaa;margin-top:12px;">Mobile: Not Added</p>
     <p id="profileUID" style="color:#32e875;margin-top:12px;font-size:12px;">User ID:</p>
-    <button class="close-popup" onclick="editProfile()">EDIT PROFILE</button>
-    <button class="close-popup" onclick="logoutUser()">LOG OUT</button>
-    <button class="close-popup" onclick="closeProfile()">CLOSE</button>
+    <button class="close-popup btn-block" onclick="editProfile()">EDIT PROFILE</button>
+    <button class="close-popup btn-block" onclick="logoutUser()">LOG OUT</button>
+    <button class="close-popup btn-block" onclick="closeProfile()">CLOSE</button>
   </div>
 </div>
 
@@ -429,34 +388,82 @@
   </div>
 </div>
 
-<!-- LOGIN POPUP -->
+<!-- LOGIN POPUP (phone + PIN) -->
 <div class="popup" id="loginPopup">
   <div class="popup-content">
     <h2>JEETO LOGIN</h2>
-    <input type="text" id="loginId" placeholder="Email or Mobile Number">
-    <input type="password" id="loginPassword" placeholder="Password">
+    <p class="hint">Phone number aur 5 digit PIN daalein</p>
+    <input type="tel" id="loginPhone" placeholder="03001234567 ya +92 300 1234567">
+    <input type="password" id="loginPin" inputmode="numeric" maxlength="5" placeholder="5 digit PIN">
 
-    <button class="close-popup" onclick="loginUser()">LOGIN</button>
-    <button class="close-popup" onclick="googleLogin()">CONTINUE WITH GOOGLE</button>
-    <button class="close-popup" onclick="openSignup()">CREATE NEW ACCOUNT</button>
-    <button class="close-popup" onclick="forgotPassword()">FORGOT PASSWORD?</button>
+    <button class="close-popup btn-block" onclick="loginUser()">LOGIN</button>
+    <button class="close-popup btn-block" onclick="googleLogin()">CONTINUE WITH GOOGLE</button>
+    <button class="close-popup btn-block" onclick="openRegister()">CREATE NEW ACCOUNT</button>
+    <button class="close-popup btn-block" onclick="openEmailLogin()">PURANA EMAIL LOGIN</button>
+    <button class="close-popup btn-block" onclick="closeLogin()">CLOSE</button>
   </div>
 </div>
 
-<!-- SIGNUP POPUP -->
-<div class="popup" id="signupPopup">
+<!-- EMAIL LOGIN POPUP (sirf purane users ke liye) -->
+<div class="popup" id="emailLoginPopup">
   <div class="popup-content">
-    <h2>CREATE ACCOUNT</h2>
-    <input type="text" id="signupName" placeholder="Full Name">
-    <input type="email" id="signupEmail" placeholder="Email Address">
-    <input type="tel" id="signupPhone" placeholder="Mobile Number">
-    <input type="password" id="signupPassword" placeholder="Create Password">
-    <input type="password" id="confirmPassword" placeholder="Confirm Password">
+    <h2>EMAIL LOGIN</h2>
+    <p class="hint">Purane users is se login karke phone number add karein</p>
+    <input type="text" id="loginEmail" placeholder="Email">
+    <input type="password" id="loginEmailPassword" placeholder="Password">
 
-    <button class="close-popup" onclick="registerUser()">CREATE ACCOUNT</button>
-    <button class="close-popup" onclick="closeSignup()">CLOSE</button>
+    <button class="close-popup btn-block" onclick="emailLogin()">LOGIN</button>
+    <button class="close-popup btn-block" onclick="forgotPassword()">FORGOT PASSWORD?</button>
+    <button class="close-popup btn-block" onclick="closeEmailLogin()">CLOSE</button>
   </div>
 </div>
+
+<!-- PHONE OTP POPUP (naya account ya phone add karna) -->
+<div class="popup" id="phonePopup">
+  <div class="popup-content">
+    <h2 id="phoneTitle">ACCOUNT BANAYEIN</h2>
+
+    <div id="phoneStep1">
+      <p class="hint">Phone number likhein. Pakistan: 03001234567. Doosre mulk: +country code ke saath.</p>
+      <input type="tel" id="phoneInput" placeholder="03001234567 ya +92 300 1234567">
+      <button class="close-popup btn-block" onclick="sendPhoneOtp()">SEND OTP</button>
+    </div>
+
+    <div id="phoneStep2" style="display:none;">
+      <p class="hint">Jo OTP code aaya hai wo daalein</p>
+      <input type="tel" id="otpInput" maxlength="6" placeholder="6 digit code">
+      <button class="close-popup btn-block" onclick="verifyPhoneOtp()">VERIFY</button>
+    </div>
+
+    <button class="close-popup btn-block" onclick="cancelPhoneAuth()">CANCEL</button>
+  </div>
+</div>
+
+<!-- PROFILE SETUP POPUP (naam, gender, PIN) -->
+<div class="popup" id="setupPopup">
+  <div class="popup-content">
+    <h2>PROFILE SETUP</h2>
+    <p class="hint">Naam, gender aur 5 digit login PIN set karein</p>
+    <input type="text" id="setupName" placeholder="Full Name">
+    <input type="tel" id="setupCnic" maxlength="15" placeholder="CNIC: 12345-6789012-3">
+    <p class="hint" style="margin-top:6px;">CNIC ki issue date</p>
+    <input type="date" id="setupCnicIssue">
+    <select id="setupGender">
+      <option value="">Gender select karein</option>
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+      <option value="other">Other</option>
+    </select>
+    <input type="password" id="setupPin" inputmode="numeric" maxlength="5" placeholder="5 digit PIN">
+    <input type="password" id="setupPinConfirm" inputmode="numeric" maxlength="5" placeholder="PIN dobara likhein">
+
+    <button class="close-popup btn-block" onclick="submitSetup()">SAVE</button>
+    <button class="close-popup btn-block" onclick="logoutUser()">LOG OUT</button>
+  </div>
+</div>
+
+<!-- reCAPTCHA (phone OTP ke liye, invisible) -->
+<div id="recaptchaContainer"></div>
 
 <!-- INSTALL GUIDE -->
 <div id="installGuide" style="display:none; position:fixed; inset:0; background:#000c; z-index:99999; align-items:center; justify-content:center; padding:20px;">
@@ -551,11 +558,6 @@
     alert(lang === "ur" ? "اردو منتخب ہو گئی" : "English selected");
   }
 
-  function loadLanguage() {
-    const savedLanguage = localStorage.getItem("jeetoLanguage") || "en";
-    console.log("JEETO Language:", savedLanguage);
-  }
-
   /* ---------- HELP ---------- */
   function openHelp() {
     document.getElementById("helpPopup").style.display = "flex";
@@ -591,7 +593,7 @@
     openInfo(title, messages[title] || "Information coming soon.");
   }
 
-  /* ---------- LOGIN / SIGNUP UI ---------- */
+  /* ---------- LOGIN UI ---------- */
   function openLogin() {
     document.getElementById("loginPopup").style.display = "flex";
   }
@@ -600,13 +602,13 @@
     document.getElementById("loginPopup").style.display = "none";
   }
 
-  function openSignup() {
+  function openEmailLogin() {
     closeLogin();
-    document.getElementById("signupPopup").style.display = "flex";
+    document.getElementById("emailLoginPopup").style.display = "flex";
   }
 
-  function closeSignup() {
-    document.getElementById("signupPopup").style.display = "none";
+  function closeEmailLogin() {
+    document.getElementById("emailLoginPopup").style.display = "none";
   }
 
   /* ---------- PROFILE ---------- */
@@ -627,7 +629,8 @@
 
     try {
       const data = await window.jeetoGetUserData(user.uid);
-      document.getElementById("profilePhone").innerText = "Mobile: " + (data?.phone || "Not Added");
+      document.getElementById("profilePhone").innerText =
+        "Mobile: " + (data?.phone || user.phoneNumber || "Not Added");
     } catch (error) {
       console.log("Profile Data Error:", error);
     }
@@ -679,116 +682,6 @@
     input.click();
   }
 
-  /* ---------- AUTH ACTIONS (UI visibility Firebase listener sambhalta hai) ---------- */
-  async function logoutUser() {
-    try {
-      await window.jeetoSignOut();
-      closeProfile();
-      closeMenu();
-      alert("You are logged out!");
-    } catch (error) {
-      alert("Logout Error: " + error.message);
-    }
-  }
-
-  async function googleLogin() {
-    try {
-      const user = await window.jeetoGoogleLogin();
-      await window.jeetoSaveGoogleUser(user);
-      closeLogin();
-      alert("Welcome to JEETO! 😍");
-    } catch (error) {
-      alert("Google Login Error: " + error.message);
-    }
-  }
-
-  async function loginUser() {
-    const email = document.getElementById("loginId").value.trim();
-    const password = document.getElementById("loginPassword").value;
-
-    if (!email || !password) {
-      alert("Please enter email and password!");
-      return;
-    }
-
-    try {
-      const user = await window.jeetoLogin(email, password);
-
-      if (!user.emailVerified) {
-        await window.jeetoSignOut();
-        alert("Please verify your email first!");
-        return;
-      }
-
-      closeLogin();
-      alert("Welcome to JEETO! 😍");
-    } catch (error) {
-      alert("Login Error: " + error.message);
-    }
-  }
-
-  async function registerUser() {
-    const name = document.getElementById("signupName").value.trim();
-    const email = document.getElementById("signupEmail").value.trim();
-    const phone = document.getElementById("signupPhone").value.trim();
-    const password = document.getElementById("signupPassword").value;
-    const confirm = document.getElementById("confirmPassword").value;
-
-    if (!name || !email || !phone || !password || !confirm) {
-      alert("Please fill all fields!");
-      return;
-    }
-
-    // Email validation
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailPattern.test(email)) {
-      alert("Please enter a valid email address!");
-      return;
-    }
-
-    // Pakistan mobile validation
-    const cleanPhone = phone.replace(/[\s-]/g, "");
-    const phonePattern = /^(?:(?:\+92|0092)|0)?3\d{9}$/;
-    if (!phonePattern.test(cleanPhone)) {
-      alert("Please enter a valid Pakistani mobile number!");
-      return;
-    }
-
-    if (password.length < 8) {
-      alert("Password must be at least 8 characters!");
-      return;
-    }
-
-    if (password !== confirm) {
-      alert("Passwords do not match!");
-      return;
-    }
-
-    try {
-      await window.jeetoCreateAccount(name, email, password, phone);
-      alert("JEETO Account Created Successfully! 😍");
-      closeSignup();
-    } catch (error) {
-      alert("Registration Error: " + error.message);
-    }
-  }
-
-  async function forgotPassword() {
-    const email = document.getElementById("loginId").value.trim();
-
-    if (!email) {
-      alert("Please enter your email first!");
-      return;
-    }
-
-    try {
-      await window.jeetoResetPassword(email);
-      alert("Password reset link sent to your email! 😍");
-    } catch (error) {
-      alert("Error: " + error.message);
-    }
-  }
-
   /* ---------- APP INSTALL HELPER ---------- */
   function hideDownloadInApp() {
     const isInstalledApp =
@@ -811,7 +704,7 @@
   }
 </script>
 
-<!-- FIREBASE (module) -->
+<!-- FIREBASE + AUTH LOGIC (module) -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
   import {
@@ -819,17 +712,20 @@
   } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
   import {
     getAuth,
-    createUserWithEmailAndPassword,
-    updateProfile,
-    sendEmailVerification,
-    sendPasswordResetEmail,
+    onAuthStateChanged,
     signOut,
     signInWithEmailAndPassword,
+    signInWithCustomToken,
     signInWithPopup,
+    signInWithPhoneNumber,
+    linkWithPhoneNumber,
+    RecaptchaVerifier,
     GoogleAuthProvider,
-    onAuthStateChanged
+    sendPasswordResetEmail,
+    updateProfile
   } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
+  /* ---------- CONFIG ---------- */
   const firebaseConfig = {
     apiKey: "AIzaSyB2opQ-xPsvpJuKjvHIdPln5ambYDN3F4c",
     authDomain: "jeeto-3a08f.firebaseapp.com",
@@ -840,66 +736,378 @@
     appId: "1:759297573456:web:ebd20dd0ba97fcebc64755"
   };
 
+  const API_BASE = "https://jeeto-api-o4dl.vercel.app";
+  const SESSION_MS = 3 * 60 * 60 * 1000; // 3 ghante
+  const ADMIN_UID = "PVQIV3JEKTWeWlwxgv8krCY793y1";
+
   const app = initializeApp(firebaseConfig);
   const database = getDatabase(app);
   const auth = getAuth(app);
-  const googleProvider = new GoogleAuthProvider();
 
   window.jeetoAuth = auth;
   window.jeetoDatabase = database;
-  window.JEETO_ADMIN_UID = "PVQIV3JEKTWeWlwxgv8krCY793y1";
+  window.JEETO_ADMIN_UID = ADMIN_UID;
+  window.jeetoIsAdmin = () => auth.currentUser?.uid === ADMIN_UID;
 
-  window.jeetoIsAdmin = function () {
-    return auth.currentUser?.uid === window.JEETO_ADMIN_UID;
-  };
+  /* ---------- HELPERS ---------- */
+  const $ = (id) => document.getElementById(id);
+  const val = (id) => $(id).value;
+  const showPopup = (id) => { $(id).style.display = "flex"; };
+  const hidePopup = (id) => { $(id).style.display = "none"; };
+
+  // Pakistan (03xx) aur doosre mulkon ke numbers ko +E.164 format mein badalta hai
+  function normalizePhone(raw) {
+    let p = String(raw || "").trim().replace(/[\s\-()]/g, "");
+    if (p.startsWith("00")) p = "+" + p.slice(2);
+    if (/^03\d{9}$/.test(p)) p = "+92" + p.slice(1);
+    return /^\+\d{8,15}$/.test(p) ? p : null;
+  }
+
+  // CNIC: 13 digits, 12345-6789012-3 format mein badalta hai
+  function normalizeCnic(raw) {
+    const digits = String(raw || "").replace(/\D/g, "");
+    if (digits.length !== 13) return null;
+    return digits.slice(0, 5) + "-" + digits.slice(5, 12) + "-" + digits.slice(12);
+  }
+
+  function setAuthClass(state) {
+    const root = document.documentElement;
+    root.classList.remove("auth-in", "auth-out", "auth-unknown");
+    root.classList.add(state);
+  }
+
+  function renderProfileButton(user) {
+    const photo = user.photoURL ||
+      "https://ui-avatars.com/api/?name=" +
+      encodeURIComponent(user.displayName || "User") +
+      "&background=14251a&color=32e875";
+
+    $("profileBtn").innerHTML =
+      `<img src="${photo}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+  }
+
+  // Server (Vercel) API call. needsAuth = true ho to Firebase ID token bhejta hai.
+  async function postApi(path, body, needsAuth) {
+    const headers = { "Content-Type": "application/json" };
+
+    if (needsAuth) {
+      const token = await auth.currentUser.getIdToken(true);
+      headers.Authorization = "Bearer " + token;
+    }
+
+    const res = await fetch(API_BASE + path, {
+      method: "POST",
+      headers,
+      body: JSON.stringify(body)
+    });
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || "Server error");
+    return data;
+  }
 
   /* ---------- LOGIN HISTORY ---------- */
   async function saveLoginRecord(user, provider) {
     try {
-      const loginRecord = {
+      await set(ref(database, "loginHistory/" + user.uid + "/" + Date.now()), {
         uid: user.uid,
         name: user.displayName || "",
         email: user.email || "",
-        provider: provider,
+        phone: user.phoneNumber || "",
+        provider,
         loginAt: new Date().toISOString(),
         device: navigator.userAgent
-      };
-      await set(ref(database, "loginHistory/" + user.uid + "/" + Date.now()), loginRecord);
+      });
     } catch (error) {
       console.error("Login history error:", error);
     }
   }
 
+  /* ---------- AUTH STATE (single source of truth) ---------- */
+  async function handleAuthState(user) {
+    // Logged out
+    if (!user) {
+      localStorage.removeItem("jeeto-login-at");
+      setAuthClass("auth-out");
+      hidePopup("setupPopup");
+      hidePopup("phonePopup");
+      $("profileBtn").innerHTML = "";
+      return;
+    }
+
+    // Session timer: 3 ghante baad logout
+    const now = Date.now();
+    let loginAt = Number(localStorage.getItem("jeeto-login-at") || 0);
+    if (!loginAt) {
+      loginAt = now;
+      localStorage.setItem("jeeto-login-at", String(now));
+    }
+    if (now - loginAt > SESSION_MS) {
+      localStorage.removeItem("jeeto-login-at");
+      await signOut(auth);
+      alert("Session khatam ho gaya. Dobara login karein.");
+      return;
+    }
+
+    setAuthClass("auth-in");
+
+    // Purane users: phone add karna zaroori hai
+    if (!user.phoneNumber) {
+      openPhonePopup("PHONE VERIFY KAREIN");
+      return;
+    }
+
+    // Naam, gender aur PIN setup
+    let profile = null;
+    try {
+      const snap = await get(ref(database, "users/" + user.uid));
+      profile = snap.exists() ? snap.val() : null;
+    } catch (error) {
+      console.error("Profile read error:", error);
+    }
+
+    if (!profile || !profile.gender) {
+      hidePopup("phonePopup");
+      $("setupName").value = profile?.name || user.displayName || "";
+      showPopup("setupPopup");
+      return;
+    }
+
+    // Sab kuch complete
+    hidePopup("setupPopup");
+    hidePopup("phonePopup");
+    hidePopup("loginPopup");
+    renderProfileButton(user);
+  }
+
+  onAuthStateChanged(auth, (user) => {
+    handleAuthState(user).catch((error) => console.error("Auth state error:", error));
+  });
+
+  // Har minute check: session expire hua to logout
+  setInterval(() => {
+    const loginAt = Number(localStorage.getItem("jeeto-login-at") || 0);
+    if (auth.currentUser && loginAt && Date.now() - loginAt > SESSION_MS) {
+      signOut(auth);
+    }
+  }, 60 * 1000);
+
+  /* ---------- PHONE OTP ---------- */
+  let confirmation = null;
+  let recaptcha = null;
+
+  function getRecaptcha() {
+    if (!recaptcha) {
+      recaptcha = new RecaptchaVerifier(auth, "recaptchaContainer", { size: "invisible" });
+    }
+    return recaptcha;
+  }
+
+  function resetRecaptcha() {
+    try { recaptcha?.clear(); } catch (e) {}
+    recaptcha = null;
+  }
+
+  function openPhonePopup(title) {
+    $("phoneTitle").innerText = title;
+    $("phoneStep1").style.display = "block";
+    $("phoneStep2").style.display = "none";
+    showPopup("phonePopup");
+  }
+
+  window.openRegister = function () {
+    hidePopup("loginPopup");
+    openPhonePopup("ACCOUNT BANAYEIN");
+  };
+
+  window.sendPhoneOtp = async function () {
+    const phone = normalizePhone(val("phoneInput"));
+    if (!phone) {
+      alert("Sahi number likhein. Jaise: 03001234567 ya +92 300 1234567");
+      return;
+    }
+
+    try {
+      const verifier = getRecaptcha();
+      // Agar user pehle se login hai (purana user), phone link karein. Warna naya login.
+      confirmation = auth.currentUser
+        ? await linkWithPhoneNumber(auth.currentUser, phone, verifier)
+        : await signInWithPhoneNumber(auth, phone, verifier);
+
+      $("phoneStep1").style.display = "none";
+      $("phoneStep2").style.display = "block";
+      alert("OTP bhej diya gaya hai");
+    } catch (error) {
+      resetRecaptcha();
+      alert("OTP Error: " + error.message);
+    }
+  };
+
+  window.verifyPhoneOtp = async function () {
+    const code = val("otpInput").trim();
+    if (!confirmation) {
+      alert("Pehle OTP bhejein");
+      return;
+    }
+
+    try {
+      await confirmation.confirm(code);
+      confirmation = null;
+      await handleAuthState(auth.currentUser);
+    } catch (error) {
+      alert("Verify Error: " + error.message);
+    }
+  };
+
+  window.cancelPhoneAuth = async function () {
+    confirmation = null;
+    hidePopup("phonePopup");
+    // Purana user phone add kar raha tha to logout karein
+    if (auth.currentUser && !auth.currentUser.phoneNumber) {
+      await signOut(auth);
+    }
+  };
+
+  /* ---------- PROFILE SETUP (naam, gender, PIN) ---------- */
+  window.submitSetup = async function () {
+    const name = val("setupName").trim();
+    const gender = val("setupGender");
+    const pin = val("setupPin").trim();
+    const pinConfirm = val("setupPinConfirm").trim();
+
+    if (!name) return alert("Naam likhein");
+    if (!gender) return alert("Gender select karein");
+    if (!/^\d{5}$/.test(pin)) return alert("PIN 5 digit ka hona chahiye");
+    if (pin !== pinConfirm) return alert("PIN match nahi kar raha");
+
+    try {
+      const cnic = normalizeCnic(val("setupCnic"));
+      const cnicIssueDate = val("setupCnicIssue");
+
+      if (!cnic) return alert("CNIC 13 digits ka likhein: 12345-6789012-3");
+      if (!cnicIssueDate) return alert("CNIC ki issue date select karein");
+
+      await postApi("/api/setup", { name, gender, pin, cnic, cnicIssueDate }, true);
+
+      const user = auth.currentUser;
+      const userRef = ref(database, "users/" + user.uid);
+      const userSnap = await get(userRef);
+      const existing = userSnap.exists() ? userSnap.val() : {};
+
+      // Createdate aur provider agar missing hain to set karein
+      await set(userRef, {
+        ...existing,
+        uid: user.uid,
+        name,
+        gender,
+        phone: user.phoneNumber || existing.phone || "",
+        createdAt: existing.createdAt || new Date().toISOString(),
+        provider: existing.provider || "Phone OTP"
+      });
+
+      // Registration history (agar pehle se nahi)
+      const histRef = ref(database, "registrationHistory/" + user.uid);
+      const histSnap = await get(histRef);
+      if (!histSnap.exists()) {
+        await set(histRef, {
+          uid: user.uid,
+          name,
+          email: user.email || "",
+          phone: user.phoneNumber || "",
+          gender,
+          cnic,
+          cnicIssueDate,
+          provider: existing.provider || "Phone OTP",
+          registeredAt: new Date().toISOString()
+        });
+      }
+
+      alert("Account ready hai! Welcome to JEETO 😍");
+      await handleAuthState(auth.currentUser);
+    } catch (error) {
+      alert("Setup Error: " + error.message);
+    }
+  };
+
+  /* ---------- PIN LOGIN ---------- */
+  window.loginUser = async function () {
+    const phone = normalizePhone(val("loginPhone"));
+    const pin = val("loginPin").trim();
+
+    if (!phone) return alert("Sahi phone number likhein");
+    if (!/^\d{5}$/.test(pin)) return alert("5 digit PIN likhein");
+
+    try {
+      const data = await postApi("/api/login", { phone, pin }, false);
+      const cred = await signInWithCustomToken(auth, data.token);
+      await saveLoginRecord(cred.user, "Phone PIN");
+      hidePopup("loginPopup");
+    } catch (error) {
+      alert("Login Error: " + error.message);
+    }
+  };
+
+  /* ---------- EMAIL LOGIN (purane users) ---------- */
+  window.emailLogin = async function () {
+    const email = val("loginEmail").trim();
+    const password = val("loginEmailPassword");
+
+    if (!email || !password) return alert("Email aur password likhein");
+
+    try {
+      const cred = await signInWithEmailAndPassword(auth, email, password);
+
+      if (!cred.user.emailVerified) {
+        await signOut(auth);
+        alert("Pehle email verify karein");
+        return;
+      }
+
+      await saveLoginRecord(cred.user, "Email/Password");
+      hidePopup("emailLoginPopup");
+    } catch (error) {
+      alert("Login Error: " + error.message);
+    }
+  };
+
+  window.forgotPassword = async function () {
+    const email = val("loginEmail").trim();
+    if (!email) return alert("Pehle email likhein");
+
+    try {
+      await sendPasswordResetEmail(auth, email);
+      alert("Password reset link email par bhej diya gaya hai");
+    } catch (error) {
+      alert("Error: " + error.message);
+    }
+  };
+
   /* ---------- GOOGLE ---------- */
-  window.jeetoGoogleLogin = async function () {
-    const result = await signInWithPopup(auth, googleProvider);
-    await saveLoginRecord(result.user, "Google");
-    return result.user;
+  window.googleLogin = async function () {
+    try {
+      const result = await signInWithPopup(auth, new GoogleAuthProvider());
+      await saveLoginRecord(result.user, "Google");
+      hidePopup("loginPopup");
+    } catch (error) {
+      alert("Google Login Error: " + error.message);
+    }
   };
 
-  window.jeetoSaveGoogleUser = async function (user) {
-    const userRef = ref(database, "users/" + user.uid);
-    const snapshot = await get(userRef);
-    const oldData = snapshot.exists() ? snapshot.val() : {};
-
-    await set(userRef, {
-      ...oldData,
-      uid: user.uid,
-      name: user.displayName || "JEETO User",
-      email: user.email || "",
-      createdAt: oldData.createdAt || new Date().toISOString(),
-      provider: "Google"
-    });
+  /* ---------- LOGOUT ---------- */
+  window.logoutUser = async function () {
+    try {
+      await signOut(auth);
+      hidePopup("profilePopup");
+      hidePopup("menuPopup");
+    } catch (error) {
+      alert("Logout Error: " + error.message);
+    }
   };
 
-  /* ---------- USER DATA ---------- */
+  /* ---------- PROFILE DATA ---------- */
   window.jeetoGetUserData = async function (uid) {
     const snapshot = await get(ref(database, "users/" + uid));
     return snapshot.exists() ? snapshot.val() : null;
-  };
-
-  window.jeetoSignOut = async function () {
-    await signOut(auth);
   };
 
   window.jeetoUpdateName = async function (name) {
@@ -915,7 +1123,7 @@
 
     const history = oldData.nameHistory || {};
     history[Date.now().toString()] = {
-      oldName: oldName,
+      oldName,
       newName: name,
       changedAt: new Date().toISOString()
     };
@@ -925,8 +1133,7 @@
     await set(userRef, {
       ...oldData,
       uid: user.uid,
-      name: name,
-      email: user.email || "",
+      name,
       nameHistory: history
     });
 
@@ -950,49 +1157,8 @@
     if (!response.ok) throw new Error(data.error?.message || "Photo upload failed");
 
     await updateProfile(user, { photoURL: data.secure_url });
+    renderProfileButton(user);
     return data.secure_url;
-  };
-
-  /* ---------- EMAIL AUTH ---------- */
-  window.jeetoResetPassword = async function (email) {
-    await sendPasswordResetEmail(auth, email);
-  };
-
-  window.jeetoLogin = async function (email, password) {
-    const result = await signInWithEmailAndPassword(auth, email, password);
-    await saveLoginRecord(result.user, "Email/Password");
-    return result.user;
-  };
-
-  window.jeetoCreateAccount = async function (name, email, password, phone) {
-    const result = await createUserWithEmailAndPassword(auth, email, password);
-    const user = result.user;
-    const registeredAt = new Date().toISOString();
-
-    await updateProfile(user, { displayName: name });
-
-    await set(ref(database, "users/" + user.uid), {
-      uid: user.uid,
-      name: name,
-      email: email,
-      phone: phone,
-      createdAt: registeredAt,
-      provider: "Email/Password"
-    });
-
-    await set(ref(database, "registrationHistory/" + user.uid), {
-      uid: user.uid,
-      name: name,
-      email: email,
-      phone: phone,
-      provider: "Email/Password",
-      registeredAt: registeredAt
-    });
-
-    await sendEmailVerification(user);
-    await signOut(auth);
-
-    return user;
   };
 
   /* ---------- ADMIN ---------- */
@@ -1003,9 +1169,9 @@
   }
 
   window.jeetoLoadRegistrationHistory = async function (snapshot = null) {
-    if (!window.jeetoIsAdmin?.()) throw new Error("Admin access denied!");
+    if (!window.jeetoIsAdmin()) throw new Error("Admin access denied!");
 
-    const container = document.getElementById("adminRegistrationHistory");
+    const container = $("adminRegistrationHistory");
     if (!container) throw new Error("Registration History HTML element not found!");
 
     if (!snapshot) {
@@ -1032,6 +1198,9 @@
         `Name: ${record.name || ""}`,
         `Email: ${record.email || ""}`,
         `Mobile: ${record.phone || ""}`,
+        `Gender: ${record.gender || ""}`,
+        `CNIC: ${record.cnic || ""}`,
+        `CNIC Issue Date: ${record.cnicIssueDate || ""}`,
         `UID: ${record.uid || ""}`,
         `Provider: ${record.provider || ""}`,
         `Registered: ${record.registeredAt || ""}`
@@ -1044,9 +1213,9 @@
   window.jeetoLoadAdminData = async function () {
     if (!window.jeetoIsAdmin()) throw new Error("Admin access denied!");
 
-    const usersBox = document.getElementById("adminUsersList");
-    const historyBox = document.getElementById("adminLoginHistory");
-    const registrationBox = document.getElementById("adminRegistrationHistory");
+    const usersBox = $("adminUsersList");
+    const historyBox = $("adminLoginHistory");
+    const registrationBox = $("adminRegistrationHistory");
 
     if (!usersBox || !historyBox || !registrationBox) {
       throw new Error("Admin panel HTML elements not found!");
@@ -1076,6 +1245,9 @@
           addAdminText(card, "Name", user.name);
           addAdminText(card, "Email", user.email);
           addAdminText(card, "Mobile", user.phone);
+          addAdminText(card, "Gender", user.gender);
+          addAdminText(card, "CNIC", user.cnic);
+          addAdminText(card, "CNIC Issue Date", user.cnicIssueDate);
           addAdminText(card, "UID", user.uid);
           addAdminText(card, "Created", user.createdAt);
           addAdminText(card, "Provider", user.provider);
@@ -1116,6 +1288,7 @@
 
           addAdminText(card, "Name", record.name);
           addAdminText(card, "Email", record.email);
+          addAdminText(card, "Mobile", record.phone);
           addAdminText(card, "UID", record.uid);
           addAdminText(card, "Login Time", record.loginAt);
           addAdminText(card, "Provider", record.provider);
@@ -1139,12 +1312,12 @@
   };
 
   window.jeetoMigrateRegistrationHistory = async function () {
-    if (!window.jeetoIsAdmin?.()) {
+    if (!window.jeetoIsAdmin()) {
       alert("Access Denied!");
       return;
     }
 
-    const container = document.getElementById("adminRegistrationHistory");
+    const container = $("adminRegistrationHistory");
     if (!container) {
       alert("Registration History section not found!");
       return;
@@ -1173,7 +1346,7 @@
         }
 
         await set(historyRef, {
-          uid: uid,
+          uid,
           name: user.name || "",
           email: user.email || "",
           phone: user.phone || "",
@@ -1195,8 +1368,8 @@
     }
   };
 
-  // Admin panel auto-load when opened
-  const adminPopup = document.getElementById("adminPopup");
+  // Admin panel khulne par data auto-load
+  const adminPopup = $("adminPopup");
 
   if (adminPopup) {
     const adminObserver = new MutationObserver(() => {
@@ -1213,35 +1386,7 @@
     });
   }
 
-  /* ---------- AUTH STATE (single source of truth for UI) ---------- */
-  onAuthStateChanged(auth, (user) => {
-    const root = document.documentElement;
-    const profileBtn = document.getElementById("profileBtn");
-
-    root.classList.remove("auth-in", "auth-out", "auth-unknown");
-    root.classList.add(user ? "auth-in" : "auth-out");
-
-    try {
-      localStorage.setItem("jeeto-auth", user ? "in" : "out");
-    } catch (e) {}
-
-    if (profileBtn) {
-      if (user) {
-        const photo = user.photoURL ||
-          "https://ui-avatars.com/api/?name=" +
-          encodeURIComponent(user.displayName || "User") +
-          "&background=14251a&color=32e875";
-
-        profileBtn.innerHTML =
-          `<img src="${photo}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
-        profileBtn.onclick = window.openProfile;
-      } else {
-        profileBtn.innerHTML = "";
-      }
-    }
-  });
-
-  window.openProfile = openProfile;
+  window.openProfile = window.openProfile || (() => {});
 </script>
 
 <!-- SERVICE WORKER REGISTRATION -->
