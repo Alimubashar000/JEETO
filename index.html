@@ -802,17 +802,14 @@
 
   /* ---------- AUTH STATE (single source of truth) ---------- */
   async function handleAuthState(user) {
-    // Logged out
     if (!user) {
       localStorage.removeItem("jeeto-login-at");
       setAuthClass("auth-out");
-      hidePopup("setupPopup");
-      hidePopup("phonePopup");
       $("profileBtn").innerHTML = "";
       return;
     }
 
-    // Session timer: 3 ghante baad logout
+    // 3 ghante ka session timer
     const now = Date.now();
     let loginAt = Number(localStorage.getItem("jeeto-login-at") || 0);
     if (!loginAt) {
@@ -826,37 +823,18 @@
       return;
     }
 
-    setAuthClass("auth-in");
-
-    // Purane users: phone add karna zaroori hai
+    // Purane email accounts (bina phone) is system mein login nahi kar sakte
     if (!user.phoneNumber) {
-      openPhonePopup("PHONE VERIFY KAREIN");
+      await signOut(auth);
+      alert("Ye purana email account hai. Naya account phone aur PIN se banayein.");
       return;
     }
 
-    // Naam, gender aur PIN setup
-    let profile = null;
-    try {
-      const snap = await get(ref(database, "users/" + user.uid));
-      profile = snap.exists() ? snap.val() : null;
-    } catch (error) {
-      console.error("Profile read error:", error);
-    }
-
-    if (!profile || !profile.gender) {
-      hidePopup("phonePopup");
-      $("setupName").value = profile?.name || user.displayName || "";
-      showPopup("setupPopup");
-      return;
-    }
-
-    // Sab kuch complete
-    hidePopup("setupPopup");
-    hidePopup("phonePopup");
-    hidePopup("loginPopup");
+    setAuthClass("auth-in");
     renderProfileButton(user);
+    hidePopup("loginPopup");
+    hidePopup("registerPopup");
   }
-
   onAuthStateChanged(auth, (user) => {
     handleAuthState(user).catch((error) => console.error("Auth state error:", error));
   });
@@ -869,146 +847,43 @@
     }
   }, 60 * 1000);
 
-  /* ---------- PHONE OTP ---------- */
-  let confirmation = null;
-  let recaptcha = null;
-
-    function getRecaptcha() {
-    if (!recaptcha) {
-      const container = $("recaptchaContainer");
-      container.innerHTML = "";
-      recaptcha = new RecaptchaVerifier(auth, container, { size: "invisible" });
-    }
-    return recaptcha;
-  }
-
-  function resetRecaptcha() {
-    try { recaptcha?.clear(); } catch (e) {}
-    recaptcha = null;
-    $("recaptchaContainer").innerHTML = "";
-      }
-
-  function openPhonePopup(title) {
-    $("phoneTitle").innerText = title;
-    $("phoneStep1").style.display = "block";
-    $("phoneStep2").style.display = "none";
-    showPopup("phonePopup");
-  }
-
+    /* ---------- REGISTER (OTP ke bagair) ---------- */
   window.openRegister = function () {
     hidePopup("loginPopup");
-    openPhonePopup("ACCOUNT BANAYEIN");
+    showPopup("registerPopup");
   };
 
-  window.sendPhoneOtp = async function () {
-    const phone = normalizePhone(val("phoneInput"));
-    if (!phone) {
-      alert("Sahi number likhein. Jaise: 03001234567 ya +92 300 1234567");
-      return;
-    }
-
-    try {
-      const verifier = getRecaptcha();
-      // Agar user pehle se login hai (purana user), phone link karein. Warna naya login.
-      confirmation = auth.currentUser
-        ? await linkWithPhoneNumber(auth.currentUser, phone, verifier)
-        : await signInWithPhoneNumber(auth, phone, verifier);
-
-      $("phoneStep1").style.display = "none";
-      $("phoneStep2").style.display = "block";
-      alert("OTP bhej diya gaya hai");
-    } catch (error) {
-      resetRecaptcha();
-      alert("OTP Error: " + error.message);
-    }
+  window.closeRegister = function () {
+    hidePopup("registerPopup");
   };
 
-  window.verifyPhoneOtp = async function () {
-    const code = val("otpInput").trim();
-    if (!confirmation) {
-      alert("Pehle OTP bhejein");
-      return;
-    }
+  window.submitRegister = async function () {
+    const phone = normalizePhone(val("regPhone"));
+    const name = val("regName").trim();
+    const cnic = normalizeCnic(val("regCnic"));
+    const cnicIssueDate = val("regCnicIssue");
+    const gender = val("regGender");
+    const pin = val("regPin").trim();
+    const pinConfirm = val("regPinConfirm").trim();
 
-    try {
-      await confirmation.confirm(code);
-      confirmation = null;
-      await handleAuthState(auth.currentUser);
-    } catch (error) {
-      alert("Verify Error: " + error.message);
-    }
-  };
-
-  window.cancelPhoneAuth = async function () {
-    confirmation = null;
-    hidePopup("phonePopup");
-    // Purana user phone add kar raha tha to logout karein
-    if (auth.currentUser && !auth.currentUser.phoneNumber) {
-      await signOut(auth);
-    }
-  };
-
-  /* ---------- PROFILE SETUP (naam, gender, PIN) ---------- */
-  window.submitSetup = async function () {
-    const name = val("setupName").trim();
-    const gender = val("setupGender");
-    const pin = val("setupPin").trim();
-    const pinConfirm = val("setupPinConfirm").trim();
-
+    if (!phone) return alert("Sahi mobile number likhein. Jaise: 03001234567");
     if (!name) return alert("Naam likhein");
+    if (!cnic) return alert("CNIC 13 digits ka likhein: 12345-6789012-3");
+    if (!cnicIssueDate) return alert("CNIC ki issue date select karein");
     if (!gender) return alert("Gender select karein");
     if (!/^\d{5}$/.test(pin)) return alert("PIN 5 digit ka hona chahiye");
     if (pin !== pinConfirm) return alert("PIN match nahi kar raha");
 
     try {
-      const cnic = normalizeCnic(val("setupCnic"));
-      const cnicIssueDate = val("setupCnicIssue");
-
-      if (!cnic) return alert("CNIC 13 digits ka likhein: 12345-6789012-3");
-      if (!cnicIssueDate) return alert("CNIC ki issue date select karein");
-
-      await postApi("/api/setup", { name, gender, pin, cnic, cnicIssueDate }, true);
-
-      const user = auth.currentUser;
-      const userRef = ref(database, "users/" + user.uid);
-      const userSnap = await get(userRef);
-      const existing = userSnap.exists() ? userSnap.val() : {};
-
-      // Createdate aur provider agar missing hain to set karein
-      await set(userRef, {
-        ...existing,
-        uid: user.uid,
-        name,
-        gender,
-        phone: user.phoneNumber || existing.phone || "",
-        createdAt: existing.createdAt || new Date().toISOString(),
-        provider: existing.provider || "Phone OTP"
-      });
-
-      // Registration history (agar pehle se nahi)
-      const histRef = ref(database, "registrationHistory/" + user.uid);
-      const histSnap = await get(histRef);
-      if (!histSnap.exists()) {
-        await set(histRef, {
-          uid: user.uid,
-          name,
-          email: user.email || "",
-          phone: user.phoneNumber || "",
-          gender,
-          cnic,
-          cnicIssueDate,
-          provider: existing.provider || "Phone OTP",
-          registeredAt: new Date().toISOString()
-        });
-      }
-
-      alert("Account ready hai! Welcome to JEETO 😍");
-      await handleAuthState(auth.currentUser);
+      const data = await postApi("/api/register", { phone, name, cnic, cnicIssueDate, gender, pin }, false);
+      const cred = await signInWithCustomToken(auth, data.token);
+      await saveLoginRecord(cred.user, "Phone PIN");
+      hidePopup("registerPopup");
+      alert("Account ban gaya! Welcome to JEETO 😍");
     } catch (error) {
-      alert("Setup Error: " + error.message);
+      alert("Registration Error: " + error.message);
     }
   };
-
   /* ---------- PIN LOGIN ---------- */
   window.loginUser = async function () {
     const phone = normalizePhone(val("loginPhone"));
