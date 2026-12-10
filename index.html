@@ -9,11 +9,16 @@
 <title>JEETO - Lucky Draw</title>
 <link rel="manifest" href="manifest.json">
 
-<!-- Pehli paint se pehle pichli login state lagata hai (blink rokta hai) -->
+<!-- Pehli paint se pehle login state lagata hai (blink rokta hai).
+     Sirf usi browsing session mein pichli state maani jati hai (app/tab band hone par session khatam). -->
 <script>
   (function () {
     var state = null;
-    try { state = localStorage.getItem("jeeto-auth"); } catch (e) {}
+    try {
+      if (sessionStorage.getItem("jeeto-session") === "1") {
+        state = localStorage.getItem("jeeto-auth");
+      }
+    } catch (e) {}
     var cls = state === "in" ? "auth-in" : state === "out" ? "auth-out" : "auth-unknown";
     document.documentElement.classList.add(cls);
   })();
@@ -608,7 +613,7 @@
     document.getElementById("profilePhone").innerText = "Mobile: " + (user.phoneNumber || "Not Added");
     document.getElementById("profilePopup").style.display = "flex";
 
-    // Database se phone aur naam ki taaza maloomat
+    // Database se phone ki taaza maloomat
     window.jeetoGetUserData(user.uid)
       .then((data) => {
         if (data?.phone) {
@@ -689,6 +694,8 @@
   } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
   import {
     getAuth,
+    setPersistence,
+    browserSessionPersistence,
     onAuthStateChanged,
     signOut,
     signInWithCustomToken,
@@ -710,13 +717,19 @@
 
   const API_BASE = "https://jeeto-api-o4dl.vercel.app";
   const ADMIN_UID = "PVQIV3JEKTWeWlwxgv8krCY793y1";
-  const SESSION_MS = 3 * 60 * 60 * 1000; // 3 ghante
-  const AUTH_KEY = "jeeto-auth";
-  const LOGIN_AT_KEY = "jeeto-login-at";
+
+  // Session rules
+  const INACTIVITY_MS = 30 * 60 * 1000; // 30 minute bekaar rehne par logout
+  const AUTH_KEY = "jeeto-auth";        // localStorage: pichli state (pehli paint ke liye)
+  const SESSION_KEY = "jeeto-session";  // sessionStorage: app/tab band hone par khatam
+  const ACTIVITY_KEY = "jeeto-last-active"; // sessionStorage: aakhri activity ka waqt
 
   const app = initializeApp(firebaseConfig);
   const database = getDatabase(app);
   const auth = getAuth(app);
+
+  // Login sirf is browsing session tak rahe: tab/app band ho to user logout
+  await setPersistence(auth, browserSessionPersistence);
 
   window.jeetoAuth = auth;
   window.jeetoDatabase = database;
@@ -787,8 +800,7 @@
     return data;
   }
 
-  /* ---------- SESSION STATE ---------- */
-  // Ye state refresh par pehli paint ke liye localStorage mein rehti hai
+  /* ---------- SESSION ---------- */
   function setAuthState(state) {
     const root = document.documentElement;
     root.classList.remove("auth-in", "auth-out", "auth-unknown");
@@ -796,18 +808,39 @@
     try { localStorage.setItem(AUTH_KEY, state); } catch (e) {}
   }
 
-  function startSessionTimer() {
-    try { localStorage.setItem(LOGIN_AT_KEY, String(Date.now())); } catch (e) {}
+  // Login ke waqt session shuru hota hai (refresh par bhi qaim rehta hai)
+  function startSession() {
+    try {
+      sessionStorage.setItem(SESSION_KEY, "1");
+      touchActivity();
+    } catch (e) {}
   }
 
-  function clearSessionTimer() {
-    try { localStorage.removeItem(LOGIN_AT_KEY); } catch (e) {}
+  function hasSession() {
+    try { return sessionStorage.getItem(SESSION_KEY) === "1"; } catch (e) { return false; }
   }
 
-  function sessionExpired() {
-    let loginAt = 0;
-    try { loginAt = Number(localStorage.getItem(LOGIN_AT_KEY) || 0); } catch (e) {}
-    return loginAt > 0 && Date.now() - loginAt > SESSION_MS;
+  function clearSession() {
+    try {
+      sessionStorage.removeItem(SESSION_KEY);
+      sessionStorage.removeItem(ACTIVITY_KEY);
+    } catch (e) {}
+  }
+
+  function touchActivity() {
+    try { sessionStorage.setItem(ACTIVITY_KEY, String(Date.now())); } catch (e) {}
+  }
+
+  function isInactive() {
+    let last = 0;
+    try { last = Number(sessionStorage.getItem(ACTIVITY_KEY) || 0); } catch (e) {}
+    return last > 0 && Date.now() - last > INACTIVITY_MS;
+  }
+
+  async function forceLogout(message) {
+    clearSession();
+    await signOut(auth);
+    alert(message);
   }
 
   function renderProfileButton(user) {
@@ -839,7 +872,7 @@
   /* ---------- AUTH STATE (single source of truth) ---------- */
   async function handleAuthState(user) {
     if (!user) {
-      clearSessionTimer();
+      clearSession();
       setAuthState("out");
       $("profileBtn").innerHTML = "";
       return;
@@ -852,15 +885,19 @@
       return;
     }
 
-    if (!localStorage.getItem(LOGIN_AT_KEY)) startSessionTimer();
-
-    if (sessionExpired()) {
-      clearSessionTimer();
+    // Nayi app/tab khuli hai aur session nahi hai: pichla login khatam
+    if (!hasSession()) {
       await signOut(auth);
-      alert("Session khatam ho gaya. Dobara login karein.");
       return;
     }
 
+    // 30 minute se zyada bekaar rahe: logout
+    if (isInactive()) {
+      await forceLogout("30 minute se app istemal nahi hui. Dobara login karein.");
+      return;
+    }
+
+    touchActivity();
     setAuthState("in");
     renderProfileButton(user);
     hidePopup("loginPopup");
@@ -871,13 +908,29 @@
     handleAuthState(user).catch((error) => console.error("Auth state error:", error));
   });
 
-  // Har minute session check karta hai
+  // Har 30 second check: bekaar rehne par logout
   setInterval(() => {
-    if (auth.currentUser && sessionExpired()) {
-      clearSessionTimer();
-      signOut(auth);
+    if (auth.currentUser && isInactive()) {
+      forceLogout("30 minute se app istemal nahi hui. Dobara login karein.").catch(() => {});
     }
-  }, 60 * 1000);
+  }, 30 * 1000);
+
+  // Interaction par activity ka waqt update hota hai
+  ["pointerdown", "keydown", "touchstart", "scroll"].forEach((eventName) => {
+    document.addEventListener(eventName, () => {
+      if (auth.currentUser) touchActivity();
+    }, { passive: true, capture: true });
+  });
+
+  // App background se wapas aaye to bekaar rehne ka waqt check hota hai
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible" || !auth.currentUser) return;
+    if (isInactive()) {
+      forceLogout("30 minute se app istemal nahi hui. Dobara login karein.").catch(() => {});
+    } else {
+      touchActivity();
+    }
+  });
 
   /* ---------- REGISTER ---------- */
   window.openRegister = function () {
@@ -908,11 +961,12 @@
 
     try {
       const data = await postApi("/api/register", { phone, name, cnic, cnicIssueDate, gender, pin });
-      startSessionTimer();
+      startSession();
       const cred = await signInWithCustomToken(auth, data.token);
       await saveLoginRecord(cred.user, "Phone PIN");
       alert("Account ban gaya! Welcome to JEETO 😍");
     } catch (error) {
+      clearSession();
       alert("Registration Error: " + friendlyError(error));
     }
   }
@@ -929,11 +983,12 @@
 
     try {
       const data = await postApi("/api/login", { phone, pin });
-      startSessionTimer();
+      startSession();
       const cred = await signInWithCustomToken(auth, data.token);
       await saveLoginRecord(cred.user, "Phone PIN");
       hidePopup("loginPopup");
     } catch (error) {
+      clearSession();
       alert("Login Error: " + friendlyError(error));
     }
   }
@@ -948,10 +1003,12 @@
     if (!email || !password) return alert("Email aur password likhein");
 
     try {
+      startSession();
       const cred = await signInWithEmailAndPassword(auth, email, password);
 
       if (!cred.user.emailVerified) {
         await signOut(auth);
+        clearSession();
         alert("Pehle email verify karein");
         return;
       }
@@ -959,6 +1016,7 @@
       await saveLoginRecord(cred.user, "Email/Password");
       hidePopup("emailLoginPopup");
     } catch (error) {
+      clearSession();
       alert("Login Error: " + friendlyError(error));
     }
   }
@@ -980,6 +1038,7 @@
   /* ---------- LOGOUT ---------- */
   window.logoutUser = async function () {
     try {
+      clearSession();
       await signOut(auth);
       hidePopup("profilePopup");
       hidePopup("menuPopup");
