@@ -418,50 +418,28 @@
   </div>
 </div>
 
-<!-- PHONE OTP POPUP (naya account ya phone add karna) -->
-<div class="popup" id="phonePopup">
+<!-- REGISTER POPUP (OTP ke bagair) -->
+<div class="popup" id="registerPopup">
   <div class="popup-content">
-    <h2 id="phoneTitle">ACCOUNT BANAYEIN</h2>
-
-    <div id="phoneStep1">
-      <p class="hint">Phone number likhein. Pakistan: 03001234567. Doosre mulk: +country code ke saath.</p>
-      <input type="tel" id="phoneInput" placeholder="03001234567 ya +92 300 1234567">
-      <button class="close-popup btn-block" onclick="sendPhoneOtp()">SEND OTP</button>
-    </div>
-
-    <div id="phoneStep2" style="display:none;">
-      <p class="hint">Jo OTP code aaya hai wo daalein</p>
-      <input type="tel" id="otpInput" maxlength="6" placeholder="6 digit code">
-      <button class="close-popup btn-block" onclick="verifyPhoneOtp()">VERIFY</button>
-    </div>
-
-    <button class="close-popup btn-block" onclick="cancelPhoneAuth()">CANCEL</button>
-  </div>
-</div>
-
-<!-- PROFILE SETUP POPUP (naam, gender, PIN) -->
-<div class="popup" id="setupPopup">
-  <div class="popup-content">
-    <h2>PROFILE SETUP</h2>
-    <p class="hint">Naam, gender aur 5 digit login PIN set karein</p>
-    <input type="text" id="setupName" placeholder="Full Name">
-    <input type="tel" id="setupCnic" maxlength="15" placeholder="CNIC: 12345-6789012-3">
-    <p class="hint" style="margin-top:6px;">CNIC ki issue date</p>
-    <input type="date" id="setupCnicIssue">
-    <select id="setupGender">
+    <h2>ACCOUNT BANAYEIN</h2>
+    <input type="tel" id="regPhone" placeholder="Mobile: 03001234567">
+    <input type="text" id="regName" placeholder="Full Name">
+    <input type="tel" id="regCnic" maxlength="15" placeholder="CNIC: 12345-6789012-3">
+    <p class="hint">CNIC ki issue date</p>
+    <input type="date" id="regCnicIssue">
+    <select id="regGender">
       <option value="">Gender select karein</option>
       <option value="male">Male</option>
       <option value="female">Female</option>
       <option value="other">Other</option>
     </select>
-    <input type="password" id="setupPin" inputmode="numeric" maxlength="5" placeholder="5 digit PIN">
-    <input type="password" id="setupPinConfirm" inputmode="numeric" maxlength="5" placeholder="PIN dobara likhein">
+    <input type="password" id="regPin" inputmode="numeric" maxlength="5" placeholder="5 digit PIN">
+    <input type="password" id="regPinConfirm" inputmode="numeric" maxlength="5" placeholder="PIN dobara likhein">
 
-    <button class="close-popup btn-block" onclick="submitSetup()">SAVE</button>
-    <button class="close-popup btn-block" onclick="logoutUser()">LOG OUT</button>
+    <button class="close-popup btn-block" onclick="submitRegister()">ACCOUNT BANAYEIN</button>
+    <button class="close-popup btn-block" onclick="closeRegister()">CANCEL</button>
   </div>
 </div>
-
 
 
 <!-- INSTALL GUIDE -->
